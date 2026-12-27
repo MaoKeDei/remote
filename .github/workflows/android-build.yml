@@ -1,0 +1,66 @@
+name: android-build
+
+# 本机没有 Android SDK，APK 交给 GitHub 跑：
+#   手动触发，或改了安卓代码/核心库时自动触发。
+# 只打 arm64-v8a（现代真机），缩短时间；要全 ABI 去掉 -PzmlAbis。
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "client/android/**"
+      - "client/android-core/**"
+      - ".github/workflows/android-build.yml"
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: NDK + platform
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "ndk;26.3.11579264" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: 编 Rust 核心（arm64）
+        run: |
+          set -euo pipefail
+          NDK="$ANDROID_HOME/ndk/26.3.11579264"
+          TC="$NDK/toolchains/llvm/prebuilt/linux-x86_64"
+          export CC_aarch64_linux_android="$TC/bin/aarch64-linux-android26-clang"
+          export AR_aarch64_linux_android="$TC/bin/llvm-ar"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CC_aarch64_linux_android"
+          cd client/android-core
+          cargo build --release --target aarch64-linux-android
+          mkdir -p ../android/app/src/main/jniLibs/arm64-v8a
+          cp target/aarch64-linux-android/release/libqz_android_core.so \
+             ../android/app/src/main/jniLibs/arm64-v8a/
+
+      - name: 打 APK
+        run: |
+          cd client/android
+          ./gradlew assembleDebug -PzmlAbis=arm64-v8a --no-daemon --stacktrace
+
+      - name: 上传 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zml-debug-apk
+          path: client/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

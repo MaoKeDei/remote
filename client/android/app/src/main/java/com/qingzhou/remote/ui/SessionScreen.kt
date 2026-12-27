@@ -130,6 +130,9 @@ internal fun SessionScreen(
     var controls by rememberSaveable { mutableStateOf(true) }
     var confirmExit by rememberSaveable { mutableStateOf(false) }
     var computerKeyboard by rememberSaveable { mutableStateOf(false) }
+    var showCenter by rememberSaveable { mutableStateOf(false) }
+    var minimal by rememberSaveable { mutableStateOf(false) }
+    var ballY by rememberSaveable { mutableStateOf(0f) }
 
     var maxEdge by remember(mode) { mutableStateOf(prefs.maxEdge) }
     var bitrate by remember(mode) { mutableStateOf(prefs.bitrate) }
@@ -200,7 +203,13 @@ internal fun SessionScreen(
         }
     }
 
-    BackHandler { if (showPad) showPad = false else confirmExit = true }
+    BackHandler {
+        when {
+            showCenter -> showCenter = false
+            showPad -> showPad = false
+            else -> confirmExit = true
+        }
+    }
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     fun openSpecialKeys() {
@@ -256,42 +265,45 @@ internal fun SessionScreen(
                     Icon(Icons.Default.KeyboardHide, "收起输入法", tint = Color.White)
                 }
             }
-        } else if (controls) {
-            val items = listOf(
-                Triple("输入文字", Icons.Default.Keyboard, { showPad = false; view?.showKeyboard(); Unit }),
-                Triple("特殊键", Icons.Default.KeyboardAlt, ::openSpecialKeys),
-                Triple("鼠标", Icons.Default.Mouse, { showPad = !showPad }),
-                Triple("工具", Icons.Default.MoreHoriz, { showSheet = true }),
-                Triple("收起", Icons.Default.UnfoldLess, { controls = false; showPad = false }),
-            )
-            val buttons: @Composable () -> Unit = {
-                items.forEach { (label, icon, click) -> DockItem(label, icon, label == "鼠标" && showPad, click) }
-            }
-            if (landscape) {
-                Column(Modifier.align(AbsoluteAlignment.CenterRight).fillMaxHeight().width(dockWidth)
-                    .background(DockColor).absolutePadding(right = cutout.calculateRightPadding(LayoutDirection.Ltr),
-                        top = cutout.calculateTopPadding(), bottom = cutout.calculateBottomPadding())
-                    .verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center) { buttons() }
-            } else {
-                Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(dockHeight)
-                    .background(DockColor).absolutePadding(left = cutout.calculateLeftPadding(LayoutDirection.Ltr),
-                        right = cutout.calculateRightPadding(LayoutDirection.Ltr), bottom = cutout.calculateBottomPadding())
-                    .horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically) { buttons() }
-            }
         } else {
-            Row(Modifier.align(if (landscape) AbsoluteAlignment.CenterRight else Alignment.BottomCenter)
-                .then(chrome).padding(6.dp).background(DockColor, RoundedCornerShape(16.dp))) {
-                IconButton(onClick = { view?.showKeyboard() }, enabled = view != null) {
-                    Icon(Icons.Default.Keyboard, contentDescription = "输入文字", tint = Color.White)
-                }
-                IconButton(onClick = { controls = true }) {
-                    Icon(Icons.Default.Menu, contentDescription = "展开会话工具", tint = Color.White)
-                }
+            // UU 式远控层：顶部状态胶囊 → 左缘悬浮球 → 底部控制中心
+            if (!minimal) {
+                UuStatusChip(
+                    rtt = metrics?.rtt,
+                    modifier = Modifier.align(Alignment.TopCenter).then(chrome)
+                        .padding(top = 8.dp),
+                )
             }
+            if (!showCenter && !showSheet) {
+                val maxShift = with(LocalDensity.current) { 200.dp.toPx() }
+                UuFloatingBall(
+                    y = ballY,
+                    onDrag = { ballY = (ballY + it).coerceIn(-maxShift, maxShift) },
+                    onOpen = { showCenter = true; showPad = false },
+                    modifier = Modifier.align(Alignment.CenterStart).then(chrome).padding(start = 6.dp),
+                )
+            }
+            UuControlCenter(
+                visible = showCenter && !showSheet,
+                title = peer,
+                subtitle = path,
+                items = rememberUuItems(
+                    onKeyboard = { showCenter = false; view?.showKeyboard() },
+                    onSpecialKeys = { showCenter = false; openSpecialKeys() },
+                    onMousePad = { showCenter = false; showPad = !showPad },
+                    onDisplay = { showCenter = false; tab = 0; showSheet = true },
+                    onMetrics = { showMetrics = !showMetrics },
+                    onSendFile = { showCenter = false; picker.launch(arrayOf("*/*")) },
+                    onHideChrome = { showCenter = false; minimal = !minimal },
+                    onDisconnect = { showCenter = false; confirmExit = true },
+                    mousePadOn = showPad,
+                    metricsOn = showMetrics,
+                ),
+                onDismiss = { showCenter = false },
+                modifier = Modifier.align(Alignment.BottomCenter).then(chrome).padding(bottom = 6.dp),
+            )
         }
-        if (showPad && controls && !imeVisible) {
+        if (showPad && !imeVisible) {
             Row(Modifier.align(Alignment.BottomCenter).then(chrome)
                 .absolutePadding(right = if (landscape) DockRailWidth else 0.dp,
                     bottom = 8.dp + if (landscape) 0.dp else DockBarHeight)
@@ -304,7 +316,7 @@ internal fun SessionScreen(
                 PadBtn("下滚") { view?.scroll(-1) }
             }
         }
-        if (showMetrics || tx != null) {
+        if (!minimal && (showMetrics || tx != null)) {
             Column(Modifier.align(Alignment.TopStart).then(chrome)
                 .absolutePadding(left = 8.dp, top = 8.dp, right = 8.dp + if (landscape && controls) DockRailWidth else 0.dp)
                 .background(DockColor, RoundedCornerShape(12.dp)).padding(10.dp)) {

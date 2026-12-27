@@ -17,7 +17,10 @@ android {
 
         ndk {
             // 覆盖真机：ARMv8 主流、ARMv7 老机；x86_64 供模拟器
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            // CI 里没有全 ABI 的 .so 时可以 -PzmlAbis=arm64-v8a 只打一个
+            val abis = (project.findProperty("zmlAbis") as String?)
+                ?: "arm64-v8a,armeabi-v7a,x86_64"
+            abiFilters += abis.split(",").map { it.trim() }.filter { it.isNotEmpty() }
         }
     }
 
