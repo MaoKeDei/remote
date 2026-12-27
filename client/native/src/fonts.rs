@@ -1,7 +1,8 @@
 //! 字体加载。
 //!
-//! **不内嵌字体文件**——中文字体动辄 10–20 MB，一嵌进去"体积小"就没了。
-//! 改为运行时从系统里找，按优先级尝试常见中文字体路径。
+//! 默认内嵌「谈恋爱温柔奶酪体」（作者授权范围见字体名，非商业使用），字符集
+//! 不裁剪、整份打包进二进制，保证任何机器上看到的都是同一套字形；系统字体
+//! 只作为兜底，用来补齐内嵌字体缺的极少数字符。
 //!
 //! 三个平台的候选顺序：
 //!   Windows：微软雅黑 -> 思源黑体 -> 黑体
@@ -15,6 +16,11 @@ use std::sync::Arc;
 use egui::{FontData, FontDefinitions, FontFamily};
 
 use crate::theme::{CJK, MONO};
+
+/// 内置中文字体：谈恋爱温柔奶酪体（约 22MB，22050 字形，未做子集化）
+const EMBEDDED_CJK: &[u8] = include_bytes!("../res/ZMLFont-TanLian.ttf");
+/// 内置字体在 UI 上的展示名
+pub const EMBEDDED_CJK_LABEL: &str = "谈恋爱温柔奶酪体（内置）";
 
 /// 平台上可能存在的简体中文字体，(路径, ttc 内索引)
 const CANDIDATES: &[(&str, u32)] = &[
@@ -64,6 +70,25 @@ pub fn install(ctx: &egui::Context) -> Option<String> {
     let mut fonts = FontDefinitions::default();
 
     let mut used = None;
+
+    // 1) 内置字体永远排第一：字形统一，不依赖机器上装没装中文字体
+    fonts.font_data.insert(
+        "cjk-embedded".to_owned(),
+        Arc::new(FontData::from_static(EMBEDDED_CJK)),
+    );
+    fonts
+        .families
+        .entry(FontFamily::Proportional)
+        .or_default()
+        .insert(0, "cjk-embedded".to_owned());
+    fonts
+        .families
+        .entry(FontFamily::Monospace)
+        .or_default()
+        .push("cjk-embedded".to_owned());
+    used = Some(EMBEDDED_CJK_LABEL.to_string());
+
+    // 2) 系统字体只做兜底：补内置字体没覆盖的字符
     if let Some((bytes, index, path)) = load_first(CANDIDATES) {
         let key = "cjk-primary".to_owned();
         fonts
@@ -81,7 +106,7 @@ pub fn install(ctx: &egui::Context) -> Option<String> {
             .families
             .entry(FontFamily::Proportional)
             .or_default()
-            .insert(0, key.clone());
+            .push(key.clone());
 
         // 等宽族末尾追加一份：ID 里的数字用等宽好看，中文也还得能显示
         fonts
@@ -89,7 +114,7 @@ pub fn install(ctx: &egui::Context) -> Option<String> {
             .entry(FontFamily::Monospace)
             .or_default()
             .push(key);
-        used = Some(path);
+        let _ = path;
     }
 
     if let Some((bytes, index, _)) = load_first(MONO_CANDIDATES) {
