@@ -138,7 +138,7 @@ private fun QualitySettingRow(setting: QualitySetting, onSelect: (QualityChoice)
 
 internal fun playbackQualityDialog(context: Context, show: (AlertDialog) -> Unit) {
     val settings = qualitySettings(context)
-    val themed = ContextThemeWrapper(context, R.style.Theme_Qingzhou)
+    val themed = ContextThemeWrapper(context, R.style.Theme_ZML)
     val labels = settings.map { "${it.label} · ${it.current.label}" }.toTypedArray()
     show(AlertDialog.Builder(themed).setTitle("串流画质（下次连接生效）")
         .setItems(labels) { _, index ->
