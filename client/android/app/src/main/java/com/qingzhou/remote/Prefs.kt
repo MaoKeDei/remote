@@ -209,7 +209,7 @@ class Prefs(ctx: Context, private val videoPeer: String = "") {
 
     /** 操作方式：true=触控板（相对移动），false=直接点击（绝对映射） */
     var touchpad: Boolean
-        get() = sp.getBoolean(peerKey + "touchpad", sp.getBoolean("touchpad", true))
+        get() = sp.getBoolean(peerKey + "touchpad", sp.getBoolean("touchpad", false))
         set(v) = sp.edit().putBoolean(peerKey + "touchpad", v).apply()
 
     /** 开机自启：开机后保持信令在线，打开 App 就能立刻连 */

@@ -258,24 +258,68 @@ private fun UuCell(item: UuItem) {
 internal fun rememberUuItems(
     onKeyboard: () -> Unit,
     onSpecialKeys: () -> Unit,
-    onMousePad: () -> Unit,
+    onVirtualMouse: () -> Unit,
     onDisplay: () -> Unit,
     onMetrics: () -> Unit,
     onSendFile: () -> Unit,
     onHideChrome: () -> Unit,
     onDisconnect: () -> Unit,
-    mousePadOn: Boolean = false,
+    virtualMouseOn: Boolean = false,
     metricsOn: Boolean = false,
-): List<UuItem> = remember(mousePadOn, metricsOn) {
+    minimal: Boolean = false,
+): List<UuItem> = remember(virtualMouseOn, metricsOn, minimal) {
     listOf(
         UuItem("键盘", icon = Icons.Default.Keyboard, onClick = onKeyboard),
         UuItem("特殊键", icon = Icons.Default.KeyboardAlt, onClick = onSpecialKeys),
-        UuItem("鼠标", icon = Icons.Default.Mouse, active = mousePadOn, onClick = onMousePad),
+        // UU 的「虚拟鼠标」：开启后滑动移动光标、轻点左键，与直接触摸二选一
+        UuItem("虚拟鼠标", icon = Icons.Default.Mouse, active = virtualMouseOn, onClick = onVirtualMouse),
         UuItem("显示", resId = R.drawable.uu_lf, onClick = onDisplay),
-        UuItem("仅观看", resId = R.drawable.uu_g0, active = false, onClick = onHideChrome),
+        UuItem("仅观看", resId = R.drawable.uu_g0, active = minimal, onClick = onHideChrome),
         UuItem("实时指标", icon = Icons.Default.Speed, active = metricsOn, onClick = onMetrics),
         UuItem("传文件", icon = Icons.Default.UploadFile, onClick = onSendFile),
         UuItem("断开", icon = Icons.Default.PowerSettingsNew, danger = true, onClick = onDisconnect),
+    )
+}
+
+/**
+ * 虚拟鼠标的按键条：只在开了「虚拟鼠标」时出现，细条贴着底边，
+ * 位置对齐 UU 的 ScreenMenuToolbar，不占画面中心。
+ */
+@Composable
+internal fun UuMouseBar(
+    onLeft: () -> Unit,
+    onRight: () -> Unit,
+    onMiddle: () -> Unit,
+    onScrollUp: () -> Unit,
+    onScrollDown: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier
+            .height(38.dp)
+            .clip(RoundedCornerShape(19.dp))
+            .background(Uu.ball)
+            .border(1.dp, Color(0x26FFFFFF), RoundedCornerShape(19.dp))
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        MouseBarKey("左键", onLeft)
+        MouseBarKey("右键", onRight)
+        MouseBarKey("中键", onMiddle)
+        MouseBarKey("上滚", onScrollUp)
+        MouseBarKey("下滚", onScrollDown)
+    }
+}
+
+@Composable
+private fun MouseBarKey(label: String, onClick: () -> Unit) {
+    Text(
+        label, color = Uu.text, fontSize = 12.5.sp,
+        modifier = Modifier
+            .clip(RoundedCornerShape(15.dp))
+            .clickable { onClick() }
+            .padding(horizontal = 13.dp, vertical = 7.dp),
     )
 }
 

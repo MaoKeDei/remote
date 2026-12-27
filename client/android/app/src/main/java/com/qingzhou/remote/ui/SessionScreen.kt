@@ -126,8 +126,6 @@ internal fun SessionScreen(
     var showSheet by rememberSaveable { mutableStateOf(false) }
     var tab by rememberSaveable { mutableStateOf(0) }
     var showMetrics by rememberSaveable { mutableStateOf(false) }
-    var showPad by rememberSaveable { mutableStateOf(false) }
-    var controls by rememberSaveable { mutableStateOf(true) }
     var confirmExit by rememberSaveable { mutableStateOf(false) }
     var computerKeyboard by rememberSaveable { mutableStateOf(false) }
     var showCenter by rememberSaveable { mutableStateOf(false) }
@@ -203,30 +201,17 @@ internal fun SessionScreen(
         }
     }
 
-    BackHandler {
-        when {
-            showCenter -> showCenter = false
-            showPad -> showPad = false
-            else -> confirmExit = true
-        }
-    }
+    BackHandler { if (showCenter) showCenter = false else confirmExit = true }
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     fun openSpecialKeys() {
         view?.hideKeyboard()
-        showPad = false
         computerKeyboard = true
     }
     Box(Modifier.fillMaxSize().background(Color.Black).imePadding()) {
         val cutout = WindowInsets.displayCutout.asPaddingValues()
-        val dockWidth = DockRailWidth + cutout.calculateRightPadding(LayoutDirection.Ltr)
-        val dockHeight = DockBarHeight + cutout.calculateBottomPadding()
-        val reservedRight = if (controls && landscape && !imeVisible) dockWidth else 0.dp
-        val reservedBottom = when {
-            imeVisible -> ImeBarHeight
-            controls && !landscape -> dockHeight
-            else -> 0.dp
-        }
+        // 悬浮球/按键条都是浮在画面上的，不再给视频层留 dock 边框
+        val reservedBottom = if (imeVisible) ImeBarHeight else 0.dp
         AndroidView(
             factory = { c ->
                 RemoteView(c).also {
@@ -234,7 +219,7 @@ internal fun SessionScreen(
                     it.setTouchpad(touchpad)
                 }
             },
-            modifier = Modifier.fillMaxSize().absolutePadding(right = reservedRight, bottom = reservedBottom),
+            modifier = Modifier.fillMaxSize().absolutePadding(bottom = reservedBottom),
             onReset = null,
             onRelease = { released ->
                 released.stopLoop()
@@ -279,7 +264,7 @@ internal fun SessionScreen(
                 UuFloatingBall(
                     y = ballY,
                     onDrag = { ballY = (ballY + it).coerceIn(-maxShift, maxShift) },
-                    onOpen = { showCenter = true; showPad = false },
+                    onOpen = { showCenter = true },
                     modifier = Modifier.align(Alignment.CenterStart).then(chrome).padding(start = 6.dp),
                 )
             }
@@ -290,35 +275,39 @@ internal fun SessionScreen(
                 items = rememberUuItems(
                     onKeyboard = { showCenter = false; view?.showKeyboard() },
                     onSpecialKeys = { showCenter = false; openSpecialKeys() },
-                    onMousePad = { showCenter = false; showPad = !showPad },
+                    onVirtualMouse = {
+                        showCenter = false
+                        touchpad = !touchpad
+                        prefs.touchpad = touchpad
+                        view?.setTouchpad(touchpad)
+                    },
                     onDisplay = { showCenter = false; tab = 0; showSheet = true },
                     onMetrics = { showMetrics = !showMetrics },
                     onSendFile = { showCenter = false; picker.launch(arrayOf("*/*")) },
                     onHideChrome = { showCenter = false; minimal = !minimal },
                     onDisconnect = { showCenter = false; confirmExit = true },
-                    mousePadOn = showPad,
+                    virtualMouseOn = touchpad,
                     metricsOn = showMetrics,
+                    minimal = minimal,
                 ),
                 onDismiss = { showCenter = false },
                 modifier = Modifier.align(Alignment.BottomCenter).then(chrome).padding(bottom = 6.dp),
             )
         }
-        if (showPad && !imeVisible) {
-            Row(Modifier.align(Alignment.BottomCenter).then(chrome)
-                .absolutePadding(right = if (landscape) DockRailWidth else 0.dp,
-                    bottom = 8.dp + if (landscape) 0.dp else DockBarHeight)
-                .background(DockColor, RoundedCornerShape(14.dp)).horizontalScroll(rememberScrollState())
-                .padding(4.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                PadBtn("左键") { view?.clickButton(0) }
-                PadBtn("右键") { view?.clickButton(1) }
-                PadBtn("中键") { view?.clickButton(2) }
-                PadBtn("上滚") { view?.scroll(1) }
-                PadBtn("下滚") { view?.scroll(-1) }
-            }
+        // 虚拟鼠标模式：细条按键条贴底边，位置不抢画面；直接触摸模式下不出现
+        if (touchpad && !imeVisible && !showCenter && !showSheet) {
+            UuMouseBar(
+                onLeft = { view?.clickButton(0) },
+                onRight = { view?.clickButton(1) },
+                onMiddle = { view?.clickButton(2) },
+                onScrollUp = { view?.scroll(1) },
+                onScrollDown = { view?.scroll(-1) },
+                modifier = Modifier.align(Alignment.BottomCenter).then(chrome).padding(bottom = 10.dp),
+            )
         }
         if (!minimal && (showMetrics || tx != null)) {
             Column(Modifier.align(Alignment.TopStart).then(chrome)
-                .absolutePadding(left = 8.dp, top = 8.dp, right = 8.dp + if (landscape && controls) DockRailWidth else 0.dp)
+                .absolutePadding(left = 8.dp, top = 8.dp, right = 8.dp)
                 .background(DockColor, RoundedCornerShape(12.dp)).padding(10.dp)) {
                 if (showMetrics) Text(stats, color = Color.White, fontSize = 12.sp)
                 tx?.let { transfer ->
@@ -441,7 +430,7 @@ internal fun SessionScreen(
                 } else if (tab == 1) {
                     SheetLabel("操作方式")
                     SegRow(
-                        options = listOf("触控板", "直接点"),
+                        options = listOf("虚拟鼠标", "直接触摸"),
                         selected = if (touchpad) 0 else 1,
                     ) {
                         touchpad = it == 0
@@ -449,8 +438,8 @@ internal fun SessionScreen(
                         view?.setTouchpad(touchpad)
                     }
                     Text(
-                        if (touchpad) "滑动移动光标，按住后滑动拖拽，轻点左键，长按右键"
-                        else "轻点左键，单指滑动拖拽，长按右键",
+                        if (touchpad) "虚拟鼠标：滑动移动光标，轻点左键，长按右键，按住拖拽"
+                        else "直接触摸：点哪点哪，单指拖动，长按右键",
                         color = Color(0xFF8A8F98), fontSize = 10.sp,
                         modifier = Modifier.padding(start = 2.dp, top = 4.dp),
                     )
