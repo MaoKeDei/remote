@@ -1471,9 +1471,10 @@ fn brand(ui: &mut Ui, pal: &Palette, st: &State) {
     let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 50.0), Sense::hover());
     let p = ui.painter();
 
-    // logo：船体 + 波纹，和 brand.css 同一组路径（用简化线条近似）
-    let logo = Rect::from_min_size(pos2(rect.left() + 14.0, rect.center().y - 12.0), Vec2::splat(24.0));
-    draw_logo(p, logo, pal.brand, 1.9);
+    // logo：直接用包内图标（res/logo.png），不再手绘船体线条
+    let logo = Rect::from_min_size(pos2(rect.left() + 14.0, rect.center().y - 13.0), Vec2::splat(26.0));
+    let tex = logo_texture(&ui.ctx());
+    p.image(tex, logo, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
 
     text(
         p,
@@ -1880,4 +1881,22 @@ pub fn setting_row(
             right(ui);
         });
     });
+}
+
+/// 侧栏 logo 纹理，按需加载一次
+fn logo_texture(ctx: &egui::Context) -> egui::TextureId {
+    let id = egui::Id::new("zml-logo-texture");
+    if let Some(tex) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
+        return tex.id();
+    }
+    let bytes = include_bytes!("../res/logo.png");
+    let img = image::load_from_memory_with_format(bytes, image::ImageFormat::Png)
+        .expect("res/logo.png 必须是合法 PNG")
+        .to_rgba8();
+    let (w, h) = img.dimensions();
+    let color = egui::ColorImage::from_rgba_unmultiplied([w as usize, h as usize], img.as_raw());
+    let tex = ctx.load_texture("zml-logo", color, egui::TextureOptions::LINEAR);
+    let id = tex.id();
+    ctx.data_mut(|d| d.insert_temp(egui::Id::new("zml-logo-texture"), tex));
+    id
 }

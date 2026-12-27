@@ -422,7 +422,7 @@ pub fn show(ui: &mut Ui, st: &mut State, home: bool) {
         ui.small("输入一个服务器地址即可开始。局域网可直接使用对方 IP 连接。");
     }
     if !home || current.is_none() {
-        if ui.button("恢复官方服务器").clicked() {
+        if ui.button("恢复默认地址").clicked() {
             match store::select_official_profile() {
                 Ok(changed) => {
                     *panel = Profiles::default();

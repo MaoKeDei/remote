@@ -161,7 +161,7 @@ use qzoj_proto::profile::{NodeProfile, SelectionPolicy};
 pub fn official_profile() -> NodeProfile {
     NodeProfile {
         version: qzoj_proto::profile::PROFILE_VERSION,
-        name: "官方服务器".into(),
+        name: "本机服务端".into(),
         signals: vec![crate::net::DEFAULT_SIGNAL.into()],
         relays: Vec::new(),
         policy: SelectionPolicy::Automatic,

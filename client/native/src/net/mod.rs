@@ -25,7 +25,7 @@ pub mod transport;
 #[cfg(test)]
 pub mod videodec;
 
-/// 首次启动和恢复官方服务器时使用的信令地址。
+/// 未配置时的默认信令地址（自托管：指向本机）。
 pub const DEFAULT_SIGNAL: &str = "127.0.0.1:21116:21116";
 /// 直连端口，被控端监听、主控端去连
 pub const DATA_PORT: u16 = 21118;

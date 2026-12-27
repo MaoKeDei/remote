@@ -83,10 +83,36 @@ fn workspace_header(ui: &mut Ui, st: &State) {
     } else {
         ("信令未连接", pal.warning)
     };
-    ui.horizontal_wrapped(|ui| {
-        ui.heading("竹络远程");
-        ui.colored_label(color, status);
-    });
+    // 标题与状态用 painter 手工排版：egui 的 heading 在自定义中文字体下会把
+    // 宽度量小，后面紧跟的标签就会压在标题上（之前的「竹络远程 信令未连接」重叠）。
+    let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 36.0), Sense::hover());
+    let p = ui.painter();
+    let title = p.layout_no_wrap(
+        "竹络远程".to_owned(),
+        egui::FontId::new(20.0, egui::FontFamily::Name(crate::theme::CJK.into())),
+        pal.text,
+    );
+    let tw = title.size().x;
+    p.galley(rect.left_top() + vec2(0.0, 8.0), title, pal.text);
+
+    // 状态：浅底胶囊 + 文字，避免和标题抢同一行
+    let label = p.layout_no_wrap(
+        status.to_owned(),
+        egui::FontId::new(crate::theme::FONT_SMALL, egui::FontFamily::Name(crate::theme::CJK.into())),
+        color,
+    );
+    let pill = Rect::from_min_size(
+        pos2(rect.left() + tw + 10.0, rect.center().y - 11.0),
+        vec2(label.size().x + 16.0, 22.0),
+    );
+    p.rect(
+        pill,
+        egui::CornerRadius::same(11),
+        color.gamma_multiply(0.10),
+        egui::Stroke::new(1.0, color.gamma_multiply(0.35)),
+        egui::StrokeKind::Inside,
+    );
+    p.galley(pill.center() - label.size() * 0.5, label, color);
 }
 
 fn device_entry(ui: &mut Ui, pal: &Palette, icon: Icon, title: &str, detail: &str) -> bool {

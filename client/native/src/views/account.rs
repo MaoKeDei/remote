@@ -285,7 +285,7 @@ impl AccountPanel {
         }
         match crate::store::select_official_profile() {
             Ok(changed) => {
-                self.notice = "已选择官方信令服务器";
+                self.notice = "已选择默认信令服务器";
                 changed
             }
             Err(error) => {
@@ -297,7 +297,7 @@ impl AccountPanel {
 
     fn official_switch_button(&mut self, ui: &mut egui::Ui) {
         if self.signed_in && is_official_origin(&self.origin)
-            && ui.add_enabled(self.pending.is_none(), egui::Button::new("切到官方信令")).clicked()
+            && ui.add_enabled(self.pending.is_none(), egui::Button::new("切到默认信令")).clicked()
         {
             self.select_official = true;
             ui.ctx().request_repaint();

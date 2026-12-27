@@ -53,7 +53,8 @@ mod imp {
         fn grantpt(fd: i32) -> i32;
         fn unlockpt(fd: i32) -> i32;
         fn ptsname(fd: i32) -> *mut std::os::raw::c_char;
-        fn open(path: *const std::os::raw::c_char, flags: i32) -> i32;
+        // glibc 的 open 是变参函数，声明成非变参会被链接器判定为非法重定义
+        fn open(path: *const std::os::raw::c_char, flags: i32, ...) -> i32;
         fn ioctl(fd: i32, req: u64, ...) -> i32;
         fn setsid() -> i32;
         fn dup2(old: i32, new: i32) -> i32;
