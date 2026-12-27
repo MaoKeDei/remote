@@ -1471,14 +1471,24 @@ fn brand(ui: &mut Ui, pal: &Palette, st: &State) {
     let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 50.0), Sense::hover());
     let p = ui.painter();
 
-    // logo：直接用包内图标（res/logo.png），不再手绘船体线条
-    let logo = Rect::from_min_size(pos2(rect.left() + 14.0, rect.center().y - 13.0), Vec2::splat(26.0));
+    // logo：包内图标（res/logo.png）放在浅色圆角底片上。
+    // 直接贴白底侧栏时，白色身体和浅蓝描边会糊成一片，看着像"泛白边"；
+    // 垫一层浅品牌底 + 1px 描边，边界立刻清楚，也更像应用图标。
+    let plate = Rect::from_min_size(pos2(rect.left() + 12.0, rect.center().y - 14.0), Vec2::splat(28.0));
+    p.rect(
+        plate,
+        egui::CornerRadius::same(9),
+        pal.brand_subtle,
+        Stroke::new(1.0, pal.border),
+        egui::StrokeKind::Inside,
+    );
     let tex = logo_texture(&ui.ctx());
+    let logo = plate.shrink(3.0);
     p.image(tex, logo, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
 
     text(
         p,
-        pos2(logo.right() + 8.0, rect.center().y),
+        pos2(plate.right() + 9.0, rect.center().y),
         Align2::LEFT_CENTER,
         "竹络",
         theme::FONT_TITLE - 5.5,
@@ -1495,7 +1505,7 @@ fn brand(ui: &mut Ui, pal: &Palette, st: &State) {
         .x;
     text(
         p,
-        pos2(logo.right() + 8.0 + w + 1.0, rect.center().y),
+        pos2(plate.right() + 9.0 + w + 1.0, rect.center().y),
         Align2::LEFT_CENTER,
         "远程",
         theme::FONT_TITLE - 5.5,
