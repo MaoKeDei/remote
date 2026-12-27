@@ -26,13 +26,15 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
-
+      # runner 自带 Android SDK（ANDROID_HOME 已就绪），不再用 setup-android：
+      # 该 action 会执行 `sdkmanager tools`，新版 cmdline-tools 里没有这个包，直接失败。
       - name: NDK + platform
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "ndk;26.3.11579264" "platforms;android-34" "build-tools;34.0.0"
+          set -euo pipefail
+          SDKM="$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)"
+          echo "sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+          "$SDKM" "ndk;26.3.11579264" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Rust
         uses: dtolnay/rust-toolchain@stable
