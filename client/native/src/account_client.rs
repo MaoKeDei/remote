@@ -36,7 +36,7 @@ pub struct TailscaleDevice {
     pub os: String,
 }
 const SYNC_SCOPE: &str = "devices:read profiles:sync";
-pub const OFFICIAL_ORIGIN: &str = "https://xn--eprp19h.xn--0iv.gay";
+pub const OFFICIAL_ORIGIN: &str = "http://127.0.0.1:21116";
 
 #[derive(Deserialize)]
 pub struct SyncedProfile {
@@ -201,7 +201,7 @@ impl AccountClient {
             return Err("请输入 HTTPS 网关源地址（本机回环允许 HTTP）".into());
         }
         let origin = url.origin().ascii_serialization();
-        let target = format!("QingzhouRemote/account/{origin}")
+        let target = format!("ZMLRemote/account/{origin}")
             .encode_utf16()
             .chain(Some(0))
             .collect();
@@ -297,7 +297,7 @@ impl AccountClient {
     }
 
     fn get<T: DeserializeOwned>(&self, path: &str) -> Result<T, String> {
-        let token = self.token()?.ok_or("请先登录轻舟账号")?;
+        let token = self.token()?.ok_or("请先登录竹络账号")?;
         let result = self
             .http
             .get(&format!("{}{path}", self.origin))
@@ -374,7 +374,7 @@ impl AccountClient {
         profile: &NodeProfile,
     ) -> Result<ProfileSave, String> {
         let profile = profile.validated()?;
-        let token = self.token()?.ok_or("请先登录轻舟账号")?;
+        let token = self.token()?.ok_or("请先登录竹络账号")?;
         let result = self.post(
             "/account/profile",
             json!({"base_revision": base_revision, "profile": profile}),
@@ -409,7 +409,7 @@ impl AccountClient {
         Ok(self.get::<Sessions>("/account/sessions")?.sessions)
     }
     pub fn revoke(&self, session_id: &str) -> Result<(), String> {
-        let token = self.token()?.ok_or("请先登录轻舟账号")?;
+        let token = self.token()?.ok_or("请先登录竹络账号")?;
         let result = self.post(
             "/account/sessions/revoke",
             json!({"session_id": session_id}),

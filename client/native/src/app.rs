@@ -1249,7 +1249,7 @@ mod responsive_shell_tests {
             let find = |out: &egui::FullOutput, label: &str| {
                 locate(out, label).unwrap_or_else(|| panic!("{label} missing at {size:?}"))
             };
-            for (nav, section) in [("设备", "本机与局域网"), ("账号设备", "发送邮件验证码"), ("设置", "账号"), ("账号", "轻舟账号")] {
+            for (nav, section) in [("设备", "本机与局域网"), ("账号设备", "发送邮件验证码"), ("设置", "账号"), ("账号", "竹络账号")] {
                 let mut out = frame(vec![]);
                 let pos = find(&out, nav);
                 for pressed in [true, false] {
@@ -1479,14 +1479,14 @@ fn brand(ui: &mut Ui, pal: &Palette, st: &State) {
         p,
         pos2(logo.right() + 8.0, rect.center().y),
         Align2::LEFT_CENTER,
-        "轻舟",
+        "竹络",
         theme::FONT_TITLE - 5.5,
         pal.text,
     );
-    // "远程"用品牌色：先量出"轻舟"宽度
+    // "远程"用品牌色：先量出"竹络"宽度
     let w = p
         .layout_no_wrap(
-            "轻舟".to_owned(),
+            "竹络".to_owned(),
             egui::FontId::new(theme::FONT_TITLE - 5.5, egui::FontFamily::Name(theme::CJK.into())),
             pal.text,
         )
@@ -1801,12 +1801,12 @@ pub fn quit_now() -> ! {
 /// 用于退出路径和 panic hook —— 这两处最怕「日志锁已经被占着」。
 pub fn log_line_raw(msg: &str) {
     use std::io::Write;
-    let _ = writeln!(std::io::stderr(), "[轻舟] {msg}");
+    let _ = writeln!(std::io::stderr(), "[竹络] {msg}");
     #[cfg(windows)]
     let dir = std::env::var("LOCALAPPDATA")
         .map(std::path::PathBuf::from)
         .unwrap_or_else(|_| std::env::temp_dir())
-        .join("轻舟远程");
+        .join("竹络远程");
     #[cfg(not(windows))]
     let dir = std::env::var("XDG_DATA_HOME")
         .map(std::path::PathBuf::from)
@@ -1824,14 +1824,14 @@ pub fn log_line_raw(msg: &str) {
 }
 
 pub fn log_line(msg: &str) {
-    eprintln!("[轻舟] {msg}");
+    eprintln!("[竹络] {msg}");
     // 同时写文件：Windows GUI 子程序的 eprintln 会被系统吞掉，
     // 出问题时用户看不到任何报错。写文件才能诊断「双击没反应」。
     use std::io::Write;
     #[cfg(windows)]
     let dir = std::env::var("LOCALAPPDATA")
-        .map(|p| std::path::PathBuf::from(p).join("轻舟远程"))
-        .unwrap_or_else(|_| std::env::temp_dir().join("轻舟远程"));
+        .map(|p| std::path::PathBuf::from(p).join("竹络远程"))
+        .unwrap_or_else(|_| std::env::temp_dir().join("竹络远程"));
     #[cfg(not(windows))]
     let dir = std::env::var("XDG_DATA_HOME")
         .map(|p| std::path::PathBuf::from(p).join("qingzhou-remote"))

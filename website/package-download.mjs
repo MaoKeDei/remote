@@ -35,7 +35,7 @@ function registerJson(text, base, directory) {
 function registerChecksums(text, manifest) {
   const hashes = new Map();
   for (const line of text.split(/\r?\n/)) {
-    const fields = /^([a-f0-9]{64})[ \t]+\*?(QingzhouRemote-[A-Za-z0-9.-]+)$/i.exec(line.trim());
+    const fields = /^([a-f0-9]{64})[ \t]+\*?(ZMLRemote-[A-Za-z0-9.-]+)$/i.exec(line.trim());
     if (!fields) continue;
     const [, sha256, filename] = fields;
     hashes.set(filename, hashes.has(filename) ? null : sha256);

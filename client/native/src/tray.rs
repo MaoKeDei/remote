@@ -430,7 +430,7 @@ mod win {
                     };
                     let in_body = in_body && corner_ok;
 
-                    // 白色圆点在中心偏左，右边一道弧，像一把「轻舟」的桨
+                    // 白色圆点在中心偏左，右边一道弧，像一把「竹络」的桨
                     let dot = (px_x - 0.40).powi(2) + (px_y - 0.50).powi(2) < 0.055;
                     let arc = {
                         let dx = px_x - 0.56;
@@ -658,7 +658,7 @@ fn make_nid(hwnd: win::HWND) -> win::NOTIFYICONDATAW {
     // 关键：任何一次 NIM_ADD / NIM_MODIFY 都必须带图标。
     // 之前 TaskbarCreated 重建漏了这一句，explorer 重启后图标变空白。
     nid.h_icon = unsafe { TRAY_HICON };
-    let tip = win::wide("轻舟远程");
+    let tip = win::wide("竹络远程");
     let n = tip.len().min(128);
     nid.sz_tip[..n].copy_from_slice(&tip[..n]);
     nid
@@ -867,7 +867,7 @@ mod tests {
             let result = std::process::Command::new(std::env::current_exe().unwrap())
                 .args(["--ignored", "--exact", "tray::tests::shell_callbacks_restore_a_hidden_window", "--nocapture"])
                 .env(CHILD, "1").env("LOCALAPPDATA", &dir).status().unwrap();
-            let logged_quit = std::fs::read_to_string(dir.join("轻舟远程").join("启动日志.txt"))
+            let logged_quit = std::fs::read_to_string(dir.join("竹络远程").join("启动日志.txt"))
                 .unwrap_or_default().contains("=== 进程退出 ===");
             std::fs::remove_dir_all(dir).unwrap();
             assert!(result.success() && logged_quit, "test child did not complete the Quit path: {result}");

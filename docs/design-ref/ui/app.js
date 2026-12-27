@@ -1,5 +1,5 @@
 /* ==========================================================================
-   轻舟远程 · 原型交互逻辑
+   竹络远程 · 原型交互逻辑
    说明：当前为纯前端原型，数据全部在内存里。接 Tauri 后把 state 的读写
    换成 invoke() 即可，UI 层不用改。
    ========================================================================== */
@@ -684,7 +684,7 @@ if (guideClose) {
   } catch {}
 }
 const howToAdd = $("#howToAdd");
-if (howToAdd) howToAdd.addEventListener("click", () => toast("在另一台设备安装轻舟远程，用同一账号登录即可"));
+if (howToAdd) howToAdd.addEventListener("click", () => toast("在另一台设备安装竹络远程，用同一账号登录即可"));
 
 /* 常用操作里的"临时协助"要顺带切到协助模式 */
 $$("[data-switch-quick]").forEach((btn) => {

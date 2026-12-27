@@ -139,7 +139,7 @@ internal fun HomeScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "轻舟远程",
+                "竹络远程",
                 Modifier.weight(1f).semantics { heading() },
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
@@ -194,7 +194,7 @@ internal fun HomeScreen(
                         }) { Text("手工输入局域网地址") }
                         if (lanDevices.isEmpty()) {
                             Text(if (connecting != null) "正在启动客户端…"
-                                else "尚未收到设备广播。确认电脑端轻舟正在运行，且两台设备在同一局域网。")
+                                else "尚未收到设备广播。确认电脑端竹络正在运行，且两台设备在同一局域网。")
                         } else {
                             Text("选择设备以填入地址，再使用电脑端显示的临时密码连接。",
                                 style = MaterialTheme.typography.bodySmall)

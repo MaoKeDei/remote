@@ -21,7 +21,7 @@ impl NodeConfig {
             let addr = format!("{}:{port}", host.to_ascii_lowercase());
             if !nodes.contains(&addr) { nodes.push(addr); }
         }
-        if nodes.is_empty() { return Err("请先选择一个轻舟信令节点".into()); }
+        if nodes.is_empty() { return Err("请先选择一个竹络信令节点".into()); }
         Ok(Self { nodes, parallel: self.parallel })
     }
 

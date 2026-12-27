@@ -131,7 +131,7 @@ impl MailConfig {
         let from = get("QZOJ_SMTP_FROM")?
             .filter(|address| valid_address(address))
             .ok_or(MailError::InvalidConfiguration)?;
-        let from_name = get("QZOJ_SMTP_FROM_NAME")?.unwrap_or_else(|| "轻舟远程".into());
+        let from_name = get("QZOJ_SMTP_FROM_NAME")?.unwrap_or_else(|| "竹络远程".into());
         if from_name.len() > MAX_SUBJECT_BYTES || from_name.chars().any(is_header_control) {
             return Err(MailError::InvalidConfiguration);
         }

@@ -97,7 +97,7 @@ signal.on('connection', socket => {
       viewerId = reader.string();
       assert.match(viewerId, /^\d{9}$/);
       assert.notEqual(viewerId, target);
-      assert.equal(reader.string(), '轻舟网页主控');
+      assert.equal(reader.string(), '竹络网页主控');
       assert.equal(reader.u32(), WEB);
       assert.equal(reader.string(), 'web-viewer/1');
       reader.end();
@@ -169,7 +169,7 @@ relay.on('connection', socket => {
       assert(paired);
       assert.equal(reader.u64(), session);
       assert.deepEqual(Buffer.from(reader.bytes(32)), hash('qingzhou-auth-v1', session));
-      assert.equal(reader.string(), '轻舟网页主控');
+      assert.equal(reader.string(), '竹络网页主控');
       assert.equal(reader.u32(), WEB);
       assert.equal(reader.u8(), JPEG);
       reader.end();
@@ -338,9 +338,9 @@ try {
     }
   }
   await home.goto(page.url());
-  await home.getByRole('button', {name: '登录轻舟账号'}).waitFor();
+  await home.getByRole('button', {name: '登录竹络账号'}).waitFor();
   await checkHomeLayout('signed-out');
-  await home.getByRole('button', {name: '登录轻舟账号'}).click();
+  await home.getByRole('button', {name: '登录竹络账号'}).click();
   await home.getByText('ABCD-1234').waitFor();
   assert.equal(await home.getByRole('link', {name: '打开授权页 ↗'}).getAttribute('href'), '/account/activate');
   await home.getByRole('button', {name: new RegExp(accountDevice)}).waitFor();

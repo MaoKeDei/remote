@@ -1,4 +1,4 @@
-# 轻舟远程 · 服务端离线安装（Windows，用 PowerShell 运行）
+# 竹络远程 · 服务端离线安装（Windows，用 PowerShell 运行）
 #
 #   .\install-server.ps1                # 装到 C:\qingzhou，注册为开机自启服务
 #   .\install-server.ps1 -NoService -SignalPort 32116  # 生成 run.cmd，供前台启动
@@ -93,8 +93,8 @@ if ($existing) {
     sc.exe delete "qingzhou-server" | Out-Null
     Start-Sleep -Seconds 2
 }
-sc.exe create "qingzhou-server" binPath= "cmd.exe /c `"$launcherPath`"" start= auto DisplayName= "轻舟远程 服务端" | Out-Null
-sc.exe description "qingzhou-server" "轻舟远程 信令 + 中继 + 管理后台" | Out-Null
+sc.exe create "qingzhou-server" binPath= "cmd.exe /c `"$launcherPath`"" start= auto DisplayName= "竹络远程 服务端" | Out-Null
+sc.exe description "qingzhou-server" "竹络远程 信令 + 中继 + 管理后台" | Out-Null
 sc.exe failure "qingzhou-server" reset= 86400 actions= restart/3000/restart/5000/restart/10000 | Out-Null
 
 try {
@@ -111,8 +111,8 @@ if ($svc.Status -ne "Running") {
 
 if ($OpenFirewall) {
     foreach ($p in @($SignalPort, $RelayPort)) {
-        if (-not (Get-NetFirewallRule -DisplayName "轻舟远程 TCP $p" -ErrorAction SilentlyContinue)) {
-            New-NetFirewallRule -DisplayName "轻舟远程 TCP $p" -Direction Inbound `
+        if (-not (Get-NetFirewallRule -DisplayName "竹络远程 TCP $p" -ErrorAction SilentlyContinue)) {
+            New-NetFirewallRule -DisplayName "竹络远程 TCP $p" -Direction Inbound `
                 -Protocol TCP -LocalPort $p -Action Allow | Out-Null
         }
     }

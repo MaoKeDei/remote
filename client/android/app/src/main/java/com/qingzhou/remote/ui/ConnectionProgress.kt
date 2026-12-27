@@ -125,7 +125,7 @@ internal fun ConnectionProgress(
                         connectionFailureHelp(failure.reason, direct)?.let { Text(it) }
                     } else if (!cancelling) {
                         val help = when (stages.lastOrNull()) {
-                            "正在联系对方" -> "如果对方收到连接请求，请让对方在轻舟中选择「接受」。"
+                            "正在联系对方" -> "如果对方收到连接请求，请让对方在竹络中选择「接受」。"
                             "正在等待对方批准" -> "请让对方在电脑端开启桌面串流并批准本次连接。"
                             else -> null
                         }
@@ -138,7 +138,7 @@ internal fun ConnectionProgress(
                 OutlinedButton(shape = ControlShape, modifier = Modifier.fillMaxWidth(), onClick = {
                     val method = if (direct) "局域网直连" else "设备 ID"
                     val stage = failure.routeStage ?: "暂无记录"
-                    val report = "轻舟远程连接诊断（Android）\n连接方式：$method\n失败阶段：$stage"
+                    val report = "竹络远程连接诊断（Android）\n连接方式：$method\n失败阶段：$stage"
                     copyStatus = runCatching { clipboard.setText(AnnotatedString(report)) }.fold(
                         onSuccess = { "已复制脱敏诊断" },
                         onFailure = { "复制诊断失败" },
@@ -161,12 +161,12 @@ internal fun ConnectionProgress(
 // 信令查询失败可能带有节点地址前缀。
 private fun connectionFailureHelp(reason: String, direct: Boolean): String? = when (reason.substringAfterLast('：')) {
     "局域网地址不可达，请检查地址和防火墙" ->
-        "请让对方打开轻舟并重新发来当前的直连地址和端口，确认两台设备所在的网络可以互通。"
+        "请让对方打开竹络并重新发来当前的直连地址和端口，确认两台设备所在的网络可以互通。"
     "对方未在此节点上线", "对方未在可信信令节点上线", "对方不在线" ->
-        "请让对方打开轻舟，核对对方当前显示的设备 ID，再重新连接。"
+        "请让对方打开竹络，核对对方当前显示的设备 ID，再重新连接。"
     "未收到 Sunshine 串流授权，请确认电脑端已更新并批准连接",
     "对方未授权或已撤销 Sunshine 串流，请重新申请连接" ->
         "请让对方在电脑端开启桌面串流，并在连接请求中明确允许串流。"
-    "连接超时" -> if (direct) "请核对地址和端口，确认电脑端的轻舟正在运行、两台设备可以互通。" else null
+    "连接超时" -> if (direct) "请核对地址和端口，确认电脑端的竹络正在运行、两台设备可以互通。" else null
     else -> null
 }

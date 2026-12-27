@@ -105,7 +105,7 @@ internal fun SelectedStream(target: StreamTarget, handle: Long = 0L) = key(targe
             throw e
         } catch (e: Exception) {
             if (pin == null && !appPairing) host = null
-            error = if (appPairing) "未完成电脑端确认。请在电脑的轻舟会话页批准配对后重试。"
+            error = if (appPairing) "未完成电脑端确认。请在电脑的竹络会话页批准配对后重试。"
                 else if (e is IllegalStateException) e.message ?: "无法核验主机"
                 else "无法验证主机或读取应用。请检查连接，如主机证书已更换，请先向电脑端核实。"
         } finally {
@@ -125,7 +125,7 @@ internal fun SelectedStream(target: StreamTarget, handle: Long = 0L) = key(targe
     val current = host
     current?.let { Text(it.computer.name, style = MaterialTheme.typography.titleMedium) }
     if (busy) {
-        Text(if (appPairing) "请在电脑的轻舟会话页确认此设备"
+        Text(if (appPairing) "请在电脑的竹络会话页确认此设备"
             else pin?.let { "请在已核对的电脑端输入 PIN：$it" } ?: "正在核验串流主机…")
     } else {
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }

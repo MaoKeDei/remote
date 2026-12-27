@@ -7,7 +7,7 @@ class NodePlanTest {
     @Test fun officialPlanRegistersOnTheOfficialSignalEndpoint() {
         val plan = Prefs.officialPlan()
         assertEquals(listOf(Prefs.OFFICIAL_SERVER), plan.selected)
-        assertEquals("xn--eprp19h.xn--0iv.gay:21116", plan.registration())
+        assertEquals("127.0.0.1:21116:21116", plan.registration())
         assertEquals("automatic", plan.mode)
     }
 

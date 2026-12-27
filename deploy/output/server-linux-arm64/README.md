@@ -1,11 +1,11 @@
-# 轻舟远程 · 服务端（Linux ARM64）
+# 竹络远程 · 服务端（Linux ARM64）
 
 适用于：树莓派 4/5、阿里云倚天、华为鲲鹏、AWS Graviton、各类 ARM64 云主机 / NAS。
 
 ## 一分钟部署
 
 ```bash
-unzip 轻舟远程-服务端-Linux-ARM64.zip
+unzip 竹络远程-服务端-Linux-ARM64.zip
 cd server-linux-arm64
 sudo ./install-server.sh
 ```
@@ -24,12 +24,12 @@ ARM 机器上装成 x86 的包，systemd 只会报一句 `Exec format error`，
 错误：这个二进制和本机架构对不上
   本机架构：aarch64（需要 ARM aarch64）
   二进制：  ELF 64-bit LSB pie executable, x86-64, ...
-  请用 x86_64 版本的安装包：轻舟远程-服务端-Linux.zip
+  请用 x86_64 版本的安装包：竹络远程-服务端-Linux.zip
 ```
 
 ## 两个包的区别
 
-| | `轻舟远程-服务端-Linux.zip` | `轻舟远程-服务端-Linux-ARM64.zip` |
+| | `竹络远程-服务端-Linux.zip` | `竹络远程-服务端-Linux-ARM64.zip` |
 |---|---|---|
 | 架构 | x86_64 (amd64) | aarch64 (arm64) |
 | 适用 | 普通云主机、PC 服务器 | 树莓派、鲲鹏、倚天、Graviton |

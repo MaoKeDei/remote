@@ -24,7 +24,7 @@ fn endpoints(public_host: &str, signal_port: u16, relay_port: u16) -> Option<(St
 fn invitation(signal: &str, relay: &str) -> Option<(String, String)> {
     let profile = NodeProfile {
         version: PROFILE_VERSION,
-        name: "自托管轻舟".into(),
+        name: "自托管竹络".into(),
         signals: vec![signal.into()],
         relays: vec![relay.into()],
         policy: SelectionPolicy::Automatic,

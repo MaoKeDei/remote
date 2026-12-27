@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 轻舟远程 · 原生客户端构建脚本
+# 竹络远程 · 原生客户端构建脚本
 #
 #   scripts/build.sh            # 编译 release
 #   scripts/build.sh --debug    # 编得快，用于开发

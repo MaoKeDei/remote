@@ -7,7 +7,7 @@ use crate::views::page_head;
 
 pub fn show(ui: &mut Ui, st: &mut State) {
     let pal = st.pal();
-    page_head(ui, &pal, "用量与捐赠", "你可以自愿扫码支持轻舟的开发与维护。");
+    page_head(ui, &pal, "用量与捐赠", "你可以自愿扫码支持竹络的开发与维护。");
     if st.usage.loaded {
         let used_gb = st.usage.trial_used as f64 / 1_000_000_000.0;
         ui.label(format!("已记录的中继流量：{used_gb:.2} GB"));

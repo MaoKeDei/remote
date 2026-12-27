@@ -4,7 +4,7 @@ version = "1.0.0"
 edition = "2021"
 rust-version = "1.80"
 license = "AGPL-3.0-or-later"
-description = "轻舟远程 · 协议派生宏"
+description = "竹络远程 · 协议派生宏"
 
 [lib]
 proc-macro = true

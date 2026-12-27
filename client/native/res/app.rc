@@ -18,12 +18,12 @@ BEGIN
     BEGIN
         BLOCK "080404b0"
         BEGIN
-            VALUE "CompanyName",      "轻舟远程"
-            VALUE "FileDescription",  "轻舟远程客户端"
+            VALUE "CompanyName",      "竹络远程"
+            VALUE "FileDescription",  "竹络远程客户端"
             VALUE "FileVersion",      "1.0.1-beta.31"
             VALUE "InternalName",     "qingzhou-native"
             VALUE "OriginalFilename", "qingzhou-native.exe"
-            VALUE "ProductName",      "轻舟远程"
+            VALUE "ProductName",      "竹络远程"
             VALUE "ProductVersion",   "1.0.1-beta.31"
         END
     END

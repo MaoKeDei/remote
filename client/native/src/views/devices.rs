@@ -171,7 +171,7 @@ fn nearby(ui: &mut Ui, st: &mut State) {
     if lan_count(st) == 0 {
         card_ret(ui, &pal, Margin::same(16), |ui| {
             ui.strong("尚未发现局域网设备");
-            ui.label("请让另一台设备连接同一网络并打开轻舟。自动发现可能需要几秒。");
+            ui.label("请让另一台设备连接同一网络并打开竹络。自动发现可能需要几秒。");
         });
         ui.add_space(10.0);
     }
@@ -321,7 +321,7 @@ mod lan_ui_tests {
 fn guide(ui: &mut Ui, st: &mut State) {
     ui.horizontal_wrapped(|ui| {
         if ui.button("如何添加设备").clicked() {
-            st.toast("在另一台设备安装轻舟远程，输入对方设备 ID 即可发起连接");
+            st.toast("在另一台设备安装竹络远程，输入对方设备 ID 即可发起连接");
         }
         if ui.small_button("关闭提示").clicked() { st.guide_open = false; }
     });

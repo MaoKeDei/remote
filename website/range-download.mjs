@@ -3,7 +3,7 @@ import { Sha256 } from './sha256.mjs';
 const parallelRequests = 4;
 const maxChunkSize = 512 * 1024;
 const maxManifestSize = 64 * 1024;
-const packagePath = /(?:^|\/)(?:releases|previews)\/v\d+\.\d+\.\d+(?:-[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)?\/(QingzhouRemote-[A-Za-z0-9.-]+\.(?:exe|apk|zip))$/;
+const packagePath = /(?:^|\/)(?:releases|previews)\/v\d+\.\d+\.\d+(?:-[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)?\/(ZMLRemote-[A-Za-z0-9.-]+\.(?:exe|apk|zip))$/;
 const strongETag = /^"[\x21\x23-\x7e\x80-\xff]*"$/;
 
 export class RangeUnavailable extends Error {}

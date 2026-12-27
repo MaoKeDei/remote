@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 import zipfile
 
-REPO = 'sqdcz/qingzhou-remote'
+REPO = 'MaoKeDei/remote'
 LIMIT = 128 * 1024 * 1024
 PORTS = {'signal': 21116, 'relay': 21117, 'api': 8080}
 
@@ -35,7 +35,7 @@ class ReleaseRedirect(HTTPRedirectHandler):
 def prepare(tag, work, local_archive=None, release_json=None):
     arch, machine = {'x86_64': ('x64', 62), 'amd64': ('x64', 62),
                      'aarch64': ('arm64', 183), 'arm64': ('arm64', 183)}[platform.machine().lower()]
-    name = f'QingzhouRemote-Server-Linux-{arch}.zip'
+    name = f'ZMLRemote-Server-Linux-{arch}.zip'
     url = f'https://github.com/{REPO}/releases/download/{tag}/{name}'
     fetch = build_opener(ReleaseRedirect()).open
     if release_json is None:

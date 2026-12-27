@@ -72,7 +72,7 @@ impl Services {
     }
 
     fn add(&mut self, value: &str) -> Result<(), String> {
-        let key = crate::store::signal_endpoint(value).ok_or("请输入有效的轻舟信令主机名或 IP，可带端口")?.to_ascii_lowercase();
+        let key = crate::store::signal_endpoint(value).ok_or("请输入有效的竹络信令主机名或 IP，可带端口")?.to_ascii_lowercase();
         if let Some(entry) = self.entries.iter_mut().find(|e| e.key == key) {
             entry.enabled = true;
         } else {
@@ -154,7 +154,7 @@ pub fn show(ui: &mut Ui, st: &mut State) {
                                     if let Err(error) = crate::provider_host::open(&name.to_ascii_lowercase()) { st.toast(error); }
                                 }
                             }
-                            _ => { ui.label(format!("轻舟信令节点 · {key}")); }
+                            _ => { ui.label(format!("竹络信令节点 · {key}")); }
                         });
                         if !EXTERNAL.contains(&key.as_str()) && ui.small_button("移除节点").clicked() {
                             remove = Some(index);
@@ -178,7 +178,7 @@ pub fn show(ui: &mut Ui, st: &mut State) {
         if let Some(i) = remove { st.services.entries.remove(i); }
         ui.horizontal_wrapped(|ui| {
             ui.add(egui::TextEdit::singleline(&mut st.services.new_addr).id_salt("server-addr-input")
-                .hint_text("轻舟信令地址 · 默认端口 21116").desired_width(220.0));
+                .hint_text("竹络信令地址 · 默认端口 21116").desired_width(220.0));
             if ui.button("添加节点").clicked() {
                 match st.services.add(&st.services.new_addr.clone()) {
                     Ok(()) => st.services.new_addr.clear(),
@@ -214,8 +214,8 @@ fn tailscale(ui: &mut Ui, st: &mut State) {
     for (name, ip) in &st.tailscale.peers {
         ui.horizontal_wrapped(|ui| {
             ui.label(format!("{name} · {ip}"));
-            if ui.small_button("连接轻舟设备").clicked() { connect = Some((SocketAddr::new(*ip, crate::net::DATA_PORT), name.clone())); }
-            if ui.small_button("用作轻舟信令").clicked() { add = Some(SocketAddr::new(*ip, 21116)); }
+            if ui.small_button("连接竹络设备").clicked() { connect = Some((SocketAddr::new(*ip, crate::net::DATA_PORT), name.clone())); }
+            if ui.small_button("用作竹络信令").clicked() { add = Some(SocketAddr::new(*ip, 21116)); }
         });
     }
     if let Some((addr, name)) = connect { super::ask_connect(st, &addr.to_string(), &name); }
@@ -229,8 +229,8 @@ fn easytier(ui: &mut Ui, st: &mut State) {
         ui.add(egui::TextEdit::singleline(&mut st.services.easytier_addr)
             .hint_text("例如 10.126.126.2，可带端口").desired_width(220.0));
         let has_address = !st.services.easytier_addr.trim().is_empty();
-        if ui.add_enabled(has_address, egui::Button::new("直连轻舟设备"))
-            .on_hover_text("默认端口 21118。请选择轻舟识别为局域网的虚拟网段（如 10.x），并在被控端启用局域网密码连接。")
+        if ui.add_enabled(has_address, egui::Button::new("直连竹络设备"))
+            .on_hover_text("默认端口 21118。请选择竹络识别为局域网的虚拟网段（如 10.x），并在被控端启用局域网密码连接。")
             .clicked() {
             match super::devices::direct_address(&st.services.easytier_addr) {
                 Some(addr) => super::ask_connect(st, &addr, &addr),
@@ -238,7 +238,7 @@ fn easytier(ui: &mut Ui, st: &mut State) {
             }
         }
         if ui.add_enabled(has_address, egui::Button::new("加入信令列表"))
-            .on_hover_text("目标需运行轻舟信令服务，默认端口 21116").clicked() {
+            .on_hover_text("目标需运行竹络信令服务，默认端口 21116").clicked() {
             let address = st.services.easytier_addr.clone();
             match st.services.add(&address) {
                 Ok(()) => st.toast("已加入信令列表，请保存选择与顺序"),
@@ -283,7 +283,7 @@ mod tests {
         click("连接");
         click("服务器与第三方服务");
         for service in EXTERNAL { click(&format!("▸  {service}")); }
-        click("直连轻舟设备");
+        click("直连竹络设备");
         click("加入信令列表");
         let output = frame(vec![]);
         for action in ["登录 Tailscale", "刷新设备", "打开本机 RustDesk", "打开 Osmium 节点", "打开 CrossDesk 节点", "保存选择与顺序"] {

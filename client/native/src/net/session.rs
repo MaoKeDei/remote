@@ -1556,7 +1556,7 @@ fn legacy_fixture(codecs: u8) -> bool {
 ///
 /// 这一步是**假直连的唯一可靠判据**。只验证 TCP 能不能连上是不够的：
 /// 服务端给的公网地址在 NAT 后面，端口往往指向别人家的设备，
-/// TCP 三次握手照样成功，但对面根本不是轻舟——旧代码就是这么"连上了"然后黑屏。
+/// TCP 三次握手照样成功，但对面根本不是竹络——旧代码就是这么"连上了"然后黑屏。
 pub fn handshake_viewer(
     conn: &mut Conn,
     session: SessionId,

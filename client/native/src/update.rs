@@ -16,7 +16,7 @@ use std::{
 };
 use tempfile::TempPath;
 
-const SITE: &str = "https://xn--eprp19h.xn--0iv.gay/";
+const SITE: &str = "http://127.0.0.1:21116/";
 const MAX_MANIFEST: u64 = 64 * 1024;
 const MAX_SETUP: u64 = 512 * 1024 * 1024;
 type Result<T> = std::result::Result<T, &'static str>;
@@ -69,7 +69,7 @@ fn parse(bytes: &[u8], installed: &str) -> Result<Option<Manifest>> {
     let newer = version(v)? > version(installed)?;
     let p = &m.packages.windows;
     // 精确匹配相对路径，避免对任意 URL 做拼接、解码或跳转。
-    if p.url != format!("previews/v{v}/QingzhouRemote-Setup-{v}.exe")
+    if p.url != format!("previews/v{v}/ZMLRemote-Setup-{v}.exe")
         || !(1..=MAX_SETUP).contains(&p.size)
         || p.sha256.len() != 64
         || !p
@@ -152,7 +152,7 @@ fn download(m: Manifest, state: &Shared) -> Result<Stage> {
         }
     }
     let mut file = tempfile::Builder::new()
-        .prefix("QingzhouRemote-Setup-")
+        .prefix("ZMLRemote-Setup-")
         .suffix(".exe")
         .tempfile()
         .map_err(|_| "无法创建临时安装包")?;
@@ -248,7 +248,7 @@ pub(crate) fn show(ui: &mut Ui, pal: &Palette) {
             }
         }
         Stage::Ready(m, _) => {
-            ui.label(format!("{} 安装包已通过长度和 SHA-256 校验。启动安装向导后，请先结束会话，再从托盘退出轻舟远程。", m.version));
+            ui.label(format!("{} 安装包已通过长度和 SHA-256 校验。启动安装向导后，请先结束会话，再从托盘退出竹络远程。", m.version));
             if primary(ui, "确认启动安装") {
                 let busy = Stage::Busy(
                     "正在复核安装包，启动后请按安装向导操作。请自行结束会话并从托盘退出。",
@@ -296,7 +296,7 @@ mod tests {
 
     fn fixture() -> serde_json::Value {
         serde_json::json!({"version":"1.0.1-beta.24","packages":{"windows":{
-            "url":"previews/v1.0.1-beta.24/QingzhouRemote-Setup-1.0.1-beta.24.exe",
+            "url":"previews/v1.0.1-beta.24/ZMLRemote-Setup-1.0.1-beta.24.exe",
             "size":3, "sha256":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         }, "android":{}}})
     }
@@ -312,7 +312,7 @@ mod tests {
             "https://example.com/setup.exe",
             "//example.com",
             "../setup.exe",
-            "previews/v1.0.1-beta.23/QingzhouRemote-Setup-1.0.1-beta.23.exe",
+            "previews/v1.0.1-beta.23/ZMLRemote-Setup-1.0.1-beta.23.exe",
         ] {
             let mut data = fixture();
             data["packages"]["windows"]["url"] = url.into();

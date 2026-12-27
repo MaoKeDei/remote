@@ -1,4 +1,4 @@
-轻舟远程 · Windows 7 SP1 x64 显卡测试包
+竹络远程 · Windows 7 SP1 x64 显卡测试包
 
 解压全部文件，在电脑本机桌面运行 qingzhou-native.exe。需要 Win7 SP1 x64 和 Universal C Runtime（KB2999226 或后续更新）。此包仍需在实际 Pentium G640 / Intel HD 上验证。
 

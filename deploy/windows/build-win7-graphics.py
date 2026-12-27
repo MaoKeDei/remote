@@ -70,7 +70,7 @@ def package(exe, version):
     forbidden = r'WaitOnAddress|WakeByAddress(?:All|Single)|GetSystemTimePreciseAsFileTime|ProcessPrng|CreateFile2|GetDpiForWindow|SetThreadDescription|(?:Create|Resize|Close)PseudoConsole|bcryptprimitives[.]dll|shcore[.]dll|api-ms-win-core-synch-l1-2-0[.]dll|libstdc[+][+]-6[.]dll|libgcc_s_seh-1[.]dll|libwinpthread-1[.]dll'
     if re.search(forbidden, headers, flags=re.I):
         raise RuntimeError('Unexpected static import: ' + re.search(forbidden, headers, flags=re.I)[0])
-    output = ROOT / 'deploy/output' / ('QingzhouRemote-Win7-x64-' + version + '-graphics-test.zip')
+    output = ROOT / 'deploy/output' / ('ZMLRemote-Win7-x64-' + version + '-graphics-test.zip')
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         staged = Path(tmp) / output.name
         with ZipFile(staged, 'w', compression=ZIP_DEFLATED) as z:

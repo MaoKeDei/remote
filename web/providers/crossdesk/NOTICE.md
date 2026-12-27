@@ -1,8 +1,8 @@
 # CrossDesk 浏览器控制端
 
-轻舟内置的运行文件取自 CrossDesk Web Client 2026.12.06.2，提交 94f9d14076b5430d3707178b2eee1d55d5117098。作者及版权归原项目及其贡献者。上游使用 LGPL-3.0。随包的 LICENSE 和 COPYING 分别提供 LGPLv3 和 GPLv3 文本。JavaScript、HTML 与 CSS 以可修改的源码形式提供。[固定版本](https://github.com/kunkundi/crossdesk-web-client/tree/94f9d14076b5430d3707178b2eee1d55d5117098)
+竹络内置的运行文件取自 CrossDesk Web Client 2026.12.06.2，提交 94f9d14076b5430d3707178b2eee1d55d5117098。作者及版权归原项目及其贡献者。上游使用 LGPL-3.0。随包的 LICENSE 和 COPYING 分别提供 LGPLv3 和 GPLv3 文本。JavaScript、HTML 与 CSS 以可修改的源码形式提供。[固定版本](https://github.com/kunkundi/crossdesk-web-client/tree/94f9d14076b5430d3707178b2eee1d55d5117098)
 
-轻舟调整了 index.html、styles.css、clipboard.js、web_client.js，并增加 provider.js。用户先选择 WSS 服务，再提交 CrossDesk 自己的设备 ID 与六位密码。地址可通过 URL 片段 server 预填。重复的 server 参数配合 mode=parallel 可并发匿名探测。仅在获选服务器提交设备凭据。初次打开页面不会建立信令连接，自动剪贴板同步默认关闭。轻舟移除了上游页面的推广、CDN 和默认公网 ICE 回退，保留同一信令主机的 STUN 回退与服务端发放的会话 ICE/TURN 配置。本实现依赖现代浏览器原生 WebRTC。
+竹络调整了 index.html、styles.css、clipboard.js、web_client.js，并增加 provider.js。用户先选择 WSS 服务，再提交 CrossDesk 自己的设备 ID 与六位密码。地址可通过 URL 片段 server 预填。重复的 server 参数配合 mode=parallel 可并发匿名探测。仅在获选服务器提交设备凭据。初次打开页面不会建立信令连接，自动剪贴板同步默认关闭。竹络移除了上游页面的推广、CDN 和默认公网 ICE 回退，保留同一信令主机的 STUN 回退与服务端发放的会话 ICE/TURN 配置。本实现依赖现代浏览器原生 WebRTC。
 
 ## 验证记录
 

@@ -1,4 +1,4 @@
-//! 轻舟远程 · 服务端内核
+//! 竹络远程 · 服务端内核
 //!
 //! 四种角色（通过 [`run`] 的 role 参数选择）：
 //!
@@ -94,7 +94,7 @@ pub fn run(role_arg: &str) -> Result<(), String> {
 
     if role == "-h" || role == "--help" || role == "help" {
         println!(
-            "轻舟远程 服务端 v1.0.0\n\n\
+            "竹络远程 服务端 v1.0.0\n\n\
              用法：qingzhou --server [all|signal|relay|api]\n\n\
              环境变量：\n\
               QZOJ_LISTEN       监听地址，默认 0.0.0.0\n\

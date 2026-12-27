@@ -60,7 +60,7 @@ pub(super) fn preflight(directory: &Path) -> Result<(), String> {
         .is_ok()
         {
             return Err(format!(
-                "本机端口 {candidate} 已被占用，轻舟不会接管已有服务。请检测已有安装。"
+                "本机端口 {candidate} 已被占用，竹络不会接管已有服务。请检测已有安装。"
             ));
         }
     }

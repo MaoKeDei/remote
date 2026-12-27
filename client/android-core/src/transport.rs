@@ -507,7 +507,7 @@ pub const DATA_PORT: u16 = 21118;
 /// 数据通道握手（主控端）。
 ///
 /// 只验证 TCP 通是不够的：跨网时服务端给的公网地址在 NAT 后面，端口往往指向
-/// 别人家的设备，TCP 三次握手照样成功，但对面根本不是轻舟。
+/// 别人家的设备，TCP 三次握手照样成功，但对面根本不是竹络。
 /// 握手用"会话号 + 密码摘要"确认身份，也能拿到被控端真实屏幕尺寸。
 pub fn handshake_viewer(
     conn: &mut Conn,
@@ -560,7 +560,7 @@ pub fn handshake_viewer_with_codecs(
                     });
                 }
                 if ack.codec != qzoj_proto::CODEC_SUNSHINE || ack.screen != (0, 0) {
-                    return Err("对方不支持纯 Sunshine 通道，请更新电脑端轻舟".into());
+                    return Err("对方不支持纯 Sunshine 通道，请更新电脑端竹络".into());
                 }
                 return Ok((0, 0, ack.codec));
             }

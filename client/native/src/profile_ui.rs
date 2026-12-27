@@ -63,7 +63,7 @@ fn parse_input(text: &str) -> Result<NodeProfile, String> {
     if text.starts_with('{') || text.starts_with("qingzhou://") {
         return NodeProfile::import(text);
     }
-    let address = store::signal_endpoint(text).ok_or("请输入信令地址或轻舟邀请链接")?;
+    let address = store::signal_endpoint(text).ok_or("请输入信令地址或竹络邀请链接")?;
     NodeProfile::from_legacy(
         &address,
         &qzoj_proto::nodes::NodeConfig::single(address.clone()),
@@ -93,7 +93,7 @@ fn scan_image(image: image::GrayImage) -> Result<NodeProfile, String> {
             }
         }
     }
-    Err("未识别到轻舟节点配置二维码".into())
+    Err("未识别到竹络节点配置二维码".into())
 }
 
 fn qr_image(profile: &NodeProfile) -> Result<egui::ColorImage, String> {

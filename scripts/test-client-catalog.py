@@ -21,7 +21,7 @@ class CatalogTest(unittest.TestCase):
             index.write_bytes(b"previous")
             lines = []
             for suffix in ["Setup-1.0.1-beta.24.exe", "StreamingSuite-1.0.1-beta.24-Windows-x64.zip", "Android-1.0.1-beta.24-debug.apk"]:
-                path = folder / ("QingzhouRemote-" + suffix)
+                path = folder / ("ZMLRemote-" + suffix)
                 path.write_bytes(suffix.encode())
                 lines.append(hashlib.sha256(path.read_bytes()).hexdigest() + "  " + path.name)
             sums = folder / "SHA256SUMS.txt"

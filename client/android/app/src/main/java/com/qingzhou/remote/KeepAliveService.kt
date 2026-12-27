@@ -75,7 +75,7 @@ class KeepAliveService : Service() {
             val mgr = getSystemService(NotificationManager::class.java)
             if (mgr.getNotificationChannel(CHANNEL) == null) {
                 mgr.createNotificationChannel(
-                    NotificationChannel(CHANNEL, "轻舟远程", NotificationManager.IMPORTANCE_LOW).apply {
+                    NotificationChannel(CHANNEL, "竹络远程", NotificationManager.IMPORTANCE_LOW).apply {
                         description = "保持与服务器的连接"
                         setShowBadge(false)
                     }
@@ -94,7 +94,7 @@ class KeepAliveService : Service() {
             Notification.Builder(this)
         }
         return b
-            .setContentTitle(if (connected) "轻舟远程会话进行中" else "轻舟远程正在待命")
+            .setContentTitle(if (connected) "竹络远程会话进行中" else "竹络远程正在待命")
             .setContentText(if (connected) "点按返回远程会话" else "点开即可连接电脑")
             .setSmallIcon(android.R.drawable.stat_sys_upload_done)
             .setContentIntent(open)

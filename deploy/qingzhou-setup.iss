@@ -4,15 +4,15 @@
   #error Generate the integrated payload with --stage-dir and pass PayloadDir
 #endif
 
-#define MyAppName "轻舟远程"
+#define MyAppName "竹络远程"
 #ifndef MyAppVersion
   #define MyAppVersion "1.0.1-beta.31"
 #endif
 #ifndef MyAppPublisher
-  #define MyAppPublisher "轻舟远程开源社区"
+  #define MyAppPublisher "竹络远程开源社区"
 #endif
 #ifndef MyAppURL
-  #define MyAppURL "https://github.com/sqdcz/qingzhou-remote"
+  #define MyAppURL "https://github.com/MaoKeDei/remote"
 #endif
 
 #define IconPath "..\client\native\res\qz.ico"
@@ -64,12 +64,12 @@ Name: "{group}\卸载 {#MyAppName}"; Filename: "{uninstallexe}"; IconFilename: "
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\qingzhou-native.exe"; IconFilename: "{app}\qz.ico"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\qingzhou-native.exe"; Description: "运行轻舟远程"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\qingzhou-native.exe"; Description: "运行竹络远程"; Flags: nowait postinstall skipifsilent
 
 [Code]
 const
   RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
-  RunName = 'QingzhouRemote';
+  RunName = 'ZMLRemote';
 var
   StartupIndex: Integer;
 
@@ -98,7 +98,7 @@ begin
   else
     Exit;
   if not Saved then
-    MsgBox('无法保存开机自启动设置，请稍后在轻舟远程设置中重试。', mbError, MB_OK);
+    MsgBox('无法保存开机自启动设置，请稍后在竹络远程设置中重试。', mbError, MB_OK);
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

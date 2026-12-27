@@ -113,7 +113,7 @@ fn check_status(status: &controller::Status) -> Result<(), String> {
     if let Some(port) = report.port {
         let bridge_port = qzoj_proto::sunshine_stream::HTTP_PORT;
         if port != bridge_port {
-            return Err(format!("主机串流服务使用端口 {port}，轻舟会话需要端口 {bridge_port}。请在电脑端将串流端口改回默认值并重启本机共享。"));
+            return Err(format!("主机串流服务使用端口 {port}，竹络会话需要端口 {bridge_port}。请在电脑端将串流端口改回默认值并重启本机共享。"));
         }
     }
     if !report.responding {
@@ -148,7 +148,7 @@ pub(crate) fn quick_controls(ui: &mut Ui, pal: &Palette) {
     let mut enabled = status.enabled || status.phase.started().is_some();
     ui.horizontal_wrapped(|ui| {
         ui.strong("本机共享")
-            .on_hover_text("开启后随轻舟启动，已配对设备可独立连接。关闭只停止轻舟启动的服务。");
+            .on_hover_text("开启后随竹络启动，已配对设备可独立连接。关闭只停止竹络启动的服务。");
         if ui
             .add_enabled_ui(status.phase.can_set(!enabled), |ui| {
                 switch(ui, pal, &mut enabled).changed()
@@ -230,7 +230,7 @@ fn installed_controls(ui: &mut Ui, pal: &Palette) {
             directory: default_directory(),
             ..Panel::default()
         });
-    ui.label("已有安装由 Windows 管理，轻舟仅检测本机状态。");
+    ui.label("已有安装由 Windows 管理，竹络仅检测本机状态。");
     let edit_width = (ui.available_width() - 20.0).max(0.0);
     if ui
         .add(
@@ -269,7 +269,7 @@ fn installed_controls(ui: &mut Ui, pal: &Palette) {
 pub(in crate::views) fn show(ui: &mut Ui, pal: &Palette) {
     card_ret(ui, pal, Margin::same(16), |ui| {
         quick_controls(ui, pal);
-        ui.small("开启后随轻舟启动，已配对设备可独立连接。关闭只停止轻舟启动的服务。");
+        ui.small("开启后随竹络启动，已配对设备可独立连接。关闭只停止竹络启动的服务。");
         let controller = controller::Controller::get(ui.ctx());
         let status = controller.snapshot();
         let readiness = check_status(&status);

@@ -10,7 +10,7 @@ class AccountEmailLoginTest {
     private val gateway = accountOrigin("https://self-hosted.example:8443")
 
     @Test fun officialGatewayUsesHttps() {
-        assertEquals("https://xn--eprp19h.xn--0iv.gay/", accountOrigin(OFFICIAL_ACCOUNT_URL).toASCIIString())
+        assertEquals("http://127.0.0.1:21116/", accountOrigin(OFFICIAL_ACCOUNT_URL).toASCIIString())
     }
 
     @Test fun officialLoginRequiresTheOfficialHttpsOrigin() {
@@ -19,7 +19,7 @@ class AccountEmailLoginTest {
         assertFalse(isOfficialAccountOrigin("$OFFICIAL_ACCOUNT_URL:8443"))
         assertFalse(isOfficialAccountOrigin("$OFFICIAL_ACCOUNT_URL.evil.example"))
         assertFalse(isOfficialAccountOrigin("$OFFICIAL_ACCOUNT_URL@other.example"))
-        assertFalse(isOfficialAccountOrigin("http://xn--eprp19h.xn--0iv.gay"))
+        assertFalse(isOfficialAccountOrigin("http://127.0.0.1:21116"))
         assertFalse(isOfficialAccountOrigin("https://self-hosted.example"))
         assertFalse(isOfficialAccountOrigin("http://127.0.0.1:8080"))
         assertFalse(isOfficialAccountOrigin(""))

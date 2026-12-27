@@ -43,7 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DragHandle
 
-private const val WEBSITE = "https://xn--eprp19h.xn--0iv.gay/"
+private const val WEBSITE = "http://127.0.0.1:21116/"
 private fun openPage(context: Context, url: String) {
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
         .onFailure { Toast.makeText(context, "没有可用的浏览器", Toast.LENGTH_SHORT).show() }
@@ -106,7 +106,7 @@ private fun SettingsHome(directory: AccountDirectory, prefs: Prefs, plan: NodePl
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SettingsHeading("连接")
             ProfileImport(plan, invitation, clearInvitation, onApply)
-            ExpandableSection("高级连接设置", "编辑轻舟节点、中继和线路，管理其他连接方式") {
+            ExpandableSection("高级连接设置", "编辑竹络节点、中继和线路，管理其他连接方式") {
                 ConnectionMethods(prefs, plan, activeServer, onApply)
                 RouteDiagnostics(prefs.lastPeer)
             }
@@ -126,7 +126,7 @@ private fun SettingsHome(directory: AccountDirectory, prefs: Prefs, plan: NodePl
                 })
             } }
             OutlinedButton(shape = ControlShape, onClick = onAbout, modifier = Modifier.fillMaxWidth()) {
-                Text("关于轻舟远程")
+                Text("关于竹络远程")
             }
         }
     }
@@ -142,7 +142,7 @@ private fun ConnectionMethods(prefs: Prefs, plan: NodePlan, activeServer: String
     methods.forEach { method -> key(method) {
         val title = when (method) {
             "moonlight" -> "桌面串流"
-            "qingzhou" -> "轻舟节点"
+            "qingzhou" -> "竹络节点"
             "tailscale" -> "Tailscale"
             "osmium" -> "Osmium"
             "crossdesk" -> "CrossDesk"
@@ -179,18 +179,18 @@ private fun AboutScreen(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TextButton(onClick = onBack) { Text("返回设置") }
-        Text("关于轻舟远程", style = MaterialTheme.typography.headlineSmall)
+        Text("关于竹络远程", style = MaterialTheme.typography.headlineSmall)
         OutlinedCard {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("当前版本 $version" + if (debug) " · 调试版" else "", style = MaterialTheme.typography.bodyMedium)
-                Text("第三方声明：内置播放器基于 Moonlight Android 12.1（轻舟修改版，GPLv3），兼容 Sunshine。", style = MaterialTheme.typography.bodySmall)
+                Text("第三方声明：内置播放器基于 Moonlight Android 12.1（竹络修改版，GPLv3），兼容 Sunshine。", style = MaterialTheme.typography.bodySmall)
                 AndroidUpdateSection(version)
                 OutlinedButton(shape = ControlShape, onClick = { openPage(context, WEBSITE) }, modifier = Modifier.fillMaxWidth()) {
                     Text("访问官网")
                 }
                 OutlinedButton(
                     shape = ControlShape,
-                    onClick = { openPage(context, "https://github.com/sqdcz/qingzhou-remote") },
+                    onClick = { openPage(context, "https://github.com/MaoKeDei/remote") },
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("GitHub 仓库") }
                 OutlinedButton(
@@ -202,7 +202,7 @@ private fun AboutScreen(onBack: () -> Unit) {
                     Text(if (showDonation) "收起捐赠二维码" else "自愿捐赠")
                 }
                 if (showDonation) {
-                    Text("你可以自愿扫码支持轻舟的开发与维护。")
+                    Text("你可以自愿扫码支持竹络的开发与维护。")
                     Image(
                         painter = painterResource(R.drawable.donation),
                         contentDescription = "自愿捐赠收款二维码",
@@ -328,7 +328,7 @@ private fun NodeEditor(plan: NodePlan, activeServer: String, onApply: (NodePlan)
             }
         }
     } }
-    OutlinedTextField(value = address, onValueChange = { address = it }, label = { Text("可信轻舟服务器 · 主机:端口") },
+    OutlinedTextField(value = address, onValueChange = { address = it }, label = { Text("可信竹络服务器 · 主机:端口") },
         singleLine = true, isError = address.isNotBlank() && endpoint == null, modifier = Modifier.fillMaxWidth())
     Button(shape = ControlShape, enabled = canSelectMore && endpoint != null && plan.nodes.none { it.address.equals(endpoint, ignoreCase = true) }, onClick = {
         endpoint?.let { onApply(plan.copy(nodes = plan.nodes + ServerNode(it, true))); address = "" }
@@ -364,8 +364,8 @@ private fun TailnetPanel(prefs: Prefs, plan: NodePlan) {
     val context = LocalContext.current
     var address by rememberSaveable { mutableStateOf("") }
     val endpoint = serverEndpoint(address)
-    Text("在 Tailscale 官方应用登录并开启 VPN。返回后，轻舟将尝试单独连接指定的 tailnet 节点。")
-    OutlinedTextField(value = address, onValueChange = { address = it }, label = { Text("Tailnet 内轻舟节点 · 主机:端口") },
+    Text("在 Tailscale 官方应用登录并开启 VPN。返回后，竹络将尝试单独连接指定的 tailnet 节点。")
+    OutlinedTextField(value = address, onValueChange = { address = it }, label = { Text("Tailnet 内竹络节点 · 主机:端口") },
         modifier = Modifier.fillMaxWidth(), singleLine = true)
     plan.nodes.filter { it.address != Prefs.OFFICIAL_SERVER }.forEach { node ->
         TextButton(onClick = { address = node.address }) { Text(node.address) }

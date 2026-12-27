@@ -4,7 +4,7 @@ import { presets, qualityForBitrate } from '../viewer/quality.mjs';
 
 const INCOMING = 7;
 const ANSWER = 8;
-const HOST_NAME = '轻舟网页共享';
+const HOST_NAME = '竹络网页共享';
 const CONSENT_TIMEOUT = 50_000;
 const CONNECT_TIMEOUT = 20_000;
 const MAX_BUFFER_BYTES = 256 * 1024;

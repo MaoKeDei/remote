@@ -1,4 +1,4 @@
-# 用 Docker 自部署轻舟远程
+# 用 Docker 自部署竹络远程
 
 在 Docker Engine 28+ 和 Docker Compose v2 环境下，从仓库根目录执行以下命令。Compose 从当前源码构建官方 `qzoj-server`，并启动信令、中继和后台。首次构建需要能访问基础镜像仓库和 crates.io。
 

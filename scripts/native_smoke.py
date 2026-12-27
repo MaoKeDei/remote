@@ -49,7 +49,7 @@ def click(x, y):
 
 
 def window_id():
-    r = sh("xdotool", "search", "--name", "轻舟")
+    r = sh("xdotool", "search", "--name", "竹络")
     ids = [l for l in r.stdout.split() if l.strip()]
     return ids[0] if ids else None
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 轻舟远程 · 服务端一键部署（Linux）
+# 竹络远程 · 服务端一键部署（Linux）
 #
 #   sudo ./install-server.sh                      # 默认装在 /opt/qingzhou，端口 21116/21117/8080
 #   sudo QZOJ_SECRET='换成随机长串' ./install-server.sh
@@ -36,9 +36,9 @@ if [[ -n "$WANT" ]] && [[ "$BIN_DESC" != *"$WANT"* ]]; then
   echo "  二进制：  $BIN_DESC" >&2
   echo >&2
   if [[ "$HOST_ARCH" == "aarch64" || "$HOST_ARCH" == "arm64" ]]; then
-    echo "  请用 ARM 版本的安装包：轻舟远程-服务端-Linux-ARM64.zip" >&2
+    echo "  请用 ARM 版本的安装包：竹络远程-服务端-Linux-ARM64.zip" >&2
   else
-    echo "  请用 x86_64 版本的安装包：轻舟远程-服务端-Linux.zip" >&2
+    echo "  请用 x86_64 版本的安装包：竹络远程-服务端-Linux.zip" >&2
   fi
   exit 1
 fi
@@ -82,7 +82,7 @@ chmod 0640 "$DIR/server.env"
 # —— 4. systemd ——
 cat >"/etc/systemd/system/$SVC.service" <<EOF
 [Unit]
-Description=轻舟远程 服务端（信令 + 中继 + 管理后台）
+Description=竹络远程 服务端（信令 + 中继 + 管理后台）
 After=network-online.target
 Wants=network-online.target
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 轻舟远程 · Android 构建
+# 竹络远程 · Android 构建
 #
 #   scripts/build-android.sh              # 编 APK（debug）
 #   scripts/build-android.sh --release    # 编 release APK

@@ -22,7 +22,7 @@ extern "system" {
 pub fn initialize() -> io::Result<()> {
     let base = std::env::var_os("LOCALAPPDATA").ok_or(io::ErrorKind::NotFound)?;
     let dir = PathBuf::from(base)
-        .join("QingzhouRemote/WebView2Loader")
+        .join("ZMLRemote/WebView2Loader")
         .join(hex::encode(Sha256::digest(IMAGE)));
     std::fs::create_dir_all(&dir)?;
     let path = dir.join("WebView2Loader.dll");

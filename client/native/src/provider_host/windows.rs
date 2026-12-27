@@ -105,11 +105,11 @@ impl Session {
         };
         let window = events.create_window(
             Window::default_attributes()
-                .with_title(format!("轻舟远程 · {name}"))
+                .with_title(format!("竹络远程 · {name}"))
                 .with_inner_size(LogicalSize::new(1080, 740)),
         )?;
         let profile = PathBuf::from(std::env::var_os("LOCALAPPDATA").ok_or("缺少本机用户目录")?)
-            .join("QingzhouRemote")
+            .join("ZMLRemote")
             .join("ProviderProfiles")
             .join(&self.key);
         let mut context = WebContext::new(Some(profile));

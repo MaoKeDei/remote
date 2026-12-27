@@ -1,4 +1,4 @@
-//! 轻舟远程 · Android 核心
+//! 竹络远程 · Android 核心
 //!
 //! Kotlin 只做 UI，剩下的都在这里：信令、P2P/中继、审批和 Sunshine 桥接。画面与输入由官方 Moonlight 处理。
 //!
@@ -70,7 +70,7 @@ pub extern "system" fn JNI_OnLoad(_vm: *mut jni::sys::JavaVM, _res: *mut std::ff
     android_logger::init_once(
         android_logger::Config::default()
             .with_max_level(log::LevelFilter::Info)
-            .with_tag("QingzhouRemote"),
+            .with_tag("ZMLRemote"),
     );
     info("Android 核心已加载");
     jni::sys::JNI_VERSION_1_6
@@ -141,7 +141,7 @@ impl Drop for RouteAttempt {
     fn drop(&mut self) { self.cancel.store(true, Ordering::Release); }
 }
 
-const OFFICIAL_SERVER: &str = "xn--eprp19h.xn--0iv.gay:21116";
+const OFFICIAL_SERVER: &str = "127.0.0.1:21116:21116";
 
 pub struct Core {
     server: String,
@@ -522,7 +522,7 @@ impl Core {
                     Ok((conn, _, codec, _)) => DirectResult::Ok(conn, codec),
                     Err(transport::DirectFailure::Unreachable) => DirectResult::Fail("局域网地址不可达，请检查地址和防火墙".into()),
                     Err(transport::DirectFailure::TemporaryDisabled) => DirectResult::Fail(qzoj_proto::lan_auth::ENABLE_HINT.into()),
-                    Err(transport::DirectFailure::Authentication) => DirectResult::Fail("局域网认证未完成，请核对临时连接码并确认目标正在运行轻舟".into()),
+                    Err(transport::DirectFailure::Authentication) => DirectResult::Fail("局域网认证未完成，请核对临时连接码并确认目标正在运行竹络".into()),
                 };
                 let _ = tx.send(res);
             })

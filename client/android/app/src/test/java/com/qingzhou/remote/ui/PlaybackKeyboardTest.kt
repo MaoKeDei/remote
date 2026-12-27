@@ -20,8 +20,8 @@ class PlaybackKeyboardTest {
         keyboard.tap(keys.getValue("F12"))
         assertEquals(listOf(0x11, 0x10, 0x7B, -0x7B, -0x10, -0x11), events)
         keyboard.modifiers = emptySet()
-        keyboard.commit("轻舟输入测试")
-        assertEquals(listOf("轻舟输入测试"), text)
+        keyboard.commit("竹络输入测试")
+        assertEquals(listOf("竹络输入测试"), text)
     }
 
     private class Pointer : PlaybackTouchContext.Output {

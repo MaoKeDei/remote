@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "QingzhouRemote"
+rootProject.name = "ZMLRemote"
 include(":app", ":moonlight")

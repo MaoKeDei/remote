@@ -60,7 +60,7 @@ fn launch(
             Ok(result) => result,
             Err(std::sync::mpsc::TryRecvError::Empty) => {
                 ui.spinner();
-                ui.label(if state.app_pairing { "请在被控电脑的轻舟会话中确认本次配对" } else { "正在核对主机并选择线路…" });
+                ui.label(if state.app_pairing { "请在被控电脑的竹络会话中确认本次配对" } else { "正在核对主机并选择线路…" });
                 return;
             }
             Err(_) => Err("线路检查已中断，请重试".into()),
@@ -335,7 +335,7 @@ fn stream_surface(
         }
         if direct {
             ui.label(format!("直连 · 已启动 {}", traffic::duration(st.player.elapsed())));
-            ui.small("直连流量不经过轻舟通道。画面聚焦后按 Ctrl+Alt+Shift+S 查看播放器统计。");
+            ui.small("直连流量不经过竹络通道。画面聚焦后按 Ctrl+Alt+Shift+S 查看播放器统计。");
         }
         extra(ui, st);
         if let Some(current) = st.player.current_quality() {
@@ -354,11 +354,11 @@ fn stream_surface(
         if playing {
             ui.separator();
             ui.collapsing("键盘快捷键", |ui| {
-                ui.strong("轻舟工具栏聚焦时");
+                ui.strong("竹络工具栏聚焦时");
                 ui.label("Ctrl+Shift+M  切换会话工具\nF11  切换全屏\nF6  聚焦画面\nCtrl+Shift+Q  结束串流");
                 ui.strong("画面聚焦时");
                 ui.label("Ctrl+Alt+Shift+Z  捕获或释放鼠标\nCtrl+Alt+Shift+M  切换鼠标模式\nCtrl+Alt+Shift+S  切换性能统计");
-                ui.small("释放鼠标后，点击轻舟工具栏即可返回本机操作。");
+                ui.small("释放鼠标后，点击竹络工具栏即可返回本机操作。");
             });
         }
     });
@@ -456,7 +456,7 @@ fn playback(
     }
     let mut disconnect = false;
     let surface = stream_surface(ui, st, phase, &session.name, false, |ui, st| {
-        ui.label(format!("轻舟通道 · {} · {}", session.path, traffic::duration(started.elapsed())));
+        ui.label(format!("竹络通道 · {} · {}", session.path, traffic::duration(started.elapsed())));
         ui.small(format!("设备 {}", session.peer));
         if !st.player.uses_bridge() {
             ui.small("本次选择直连，以下通道统计不含直连串流。");
@@ -466,7 +466,7 @@ fn playback(
             stats.show(ui);
         }
         ui.collapsing("连接信息", |ui| {
-            ui.label("轻舟数据通道已加密");
+            ui.label("竹络数据通道已加密");
             let mut permissions = vec!["串流"];
             if p.files { permissions.push("文件"); }
             if p.terminal { permissions.push("终端"); }
@@ -482,7 +482,7 @@ fn playback(
         {
             transfer::choose_file(st, net.active.as_ref(), ui.ctx());
         }
-        disconnect = ui.button(egui::RichText::new("断开轻舟通道").color(st.pal().danger)).clicked();
+        disconnect = ui.button(egui::RichText::new("断开竹络通道").color(st.pal().danger)).clicked();
     });
     if disconnect {
         st.stream_launch = None;
@@ -516,9 +516,9 @@ pub fn show(ui: &mut egui::Ui, st: &mut State, net: &mut NetTask) {
     let mut terminal = false;
     egui::ScrollArea::vertical().show(ui, |ui| {
         egui::Frame::NONE.inner_margin(egui::Margin::same(18)).show(ui, |ui| {
-            ui.heading("轻舟串流");
+            ui.heading("竹络串流");
             ui.label(format!("{} · {}", session.peer, session.path));
-            if ui.button(egui::RichText::new("断开轻舟通道").color(pal.danger)).clicked() { disconnect = true; }
+            if ui.button(egui::RichText::new("断开竹络通道").color(pal.danger)).clicked() { disconnect = true; }
             ui.separator();
             match net.active.as_ref() {
                 Some(Active::Hosting { .. }) => {

@@ -76,7 +76,7 @@ internal fun ProfileImport(plan: NodePlan, invitation: String?, clearInvitation:
         Row {
             TextButton(onClick = { preparePreview(text) }, enabled = text.isNotBlank()) { Text("导入链接") }
             TextButton(onClick = { scan.launch(ScanOptions().setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-                .setPrompt("扫描轻舟节点配置二维码").setBeepEnabled(false)) }) { Text("扫码") }
+                .setPrompt("扫描竹络节点配置二维码").setBeepEnabled(false)) }) { Text("扫码") }
             TextButton(onClick = { file.launch(arrayOf("*/*")) }) { Text("选择文件") }
         }
         if (plan.selected.isNotEmpty()) ProfileShare(plan)

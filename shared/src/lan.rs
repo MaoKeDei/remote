@@ -18,7 +18,7 @@ use serde::{Deserialize, Serialize};
 
 /// 局域网发现端口。与数据端口分开，避免视频流量把发现包冲掉。
 pub const DISCOVERY_PORT: u16 = 21119;
-/// 发现包标识，防止把其它 UDP 流量当成轻舟设备。
+/// 发现包标识，防止把其它 UDP 流量当成竹络设备。
 pub const MAGIC: [u8; 4] = *b"QZLD";
 /// 设备过期时间：连续三个广播周期没看到就移除。
 pub const DEVICE_TTL: Duration = Duration::from_secs(8);

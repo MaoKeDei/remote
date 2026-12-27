@@ -22,7 +22,7 @@ def package(binary, output):
     if arch is None:
         raise ValueError('Unsupported Linux machine type')
     output.mkdir(parents=True, exist_ok=True)
-    versioned = output / ('QingzhouRemote-Server-Linux-' + arch + '.zip')
+    versioned = output / ('ZMLRemote-Server-Linux-' + arch + '.zip')
     entries = {
         'qzoj-server': binary,
         'install-server.sh': ROOT / 'deploy/linux/install-server.sh',

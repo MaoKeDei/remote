@@ -66,7 +66,7 @@ internal fun MoonlightChannel(peer: String, path: String, policy: String, hosts:
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("桌面串流", style = MaterialTheme.typography.headlineSmall)
         Text(listOf(peer, path).filter(String::isNotBlank).joinToString(" · "))
-        Text("电脑已批准串流。请保持轻舟运行。")
+        Text("电脑已批准串流。请保持竹络运行。")
         MoonlightLaunch(handle, hosts, policy, identity)
         OutlinedButton(onClick = disconnect, shape = ControlShape) { Text("断开通道") }
     }

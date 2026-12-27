@@ -23,12 +23,12 @@ def main():
     license_text = args.upstream_license.read_text(encoding='utf-8')
     if 'GNU AFFERO GENERAL PUBLIC LICENSE' not in license_text:
         parser.error('Supply the upstream license from the pinned revision')
-    guide = f'''轻舟远程与 RustDesk 双引擎便携包
+    guide = f'''竹络远程与 RustDesk 双引擎便携包
 
-解压整个目录。使用轻舟设备 ID，请打开 qingzhou-native.exe。
-使用 RustDesk 设备 ID，请在轻舟「设置 → RustDesk 协议」中输入 ID，再点击连接。或直接打开本目录的 RustDesk。对端也需要运行对应协议。
+解压整个目录。使用竹络设备 ID，请打开 qingzhou-native.exe。
+使用 RustDesk 设备 ID，请在竹络「设置 → RustDesk 协议」中输入 ID，再点击连接。或直接打开本目录的 RustDesk。对端也需要运行对应协议。
 
-RustDesk 为独立的上游客户端，运行在自己的进程中。轻舟只在用户点击后启动它，只传用户输入的数字设备 ID，不传轻舟密码，也不更改 RustDesk 的登录或服务器设置。已安装的 RustDesk 优先。公共服务的可用性和使用条款以上游为准。
+RustDesk 为独立的上游客户端，运行在自己的进程中。竹络只在用户点击后启动它，只传用户输入的数字设备 ID，不传竹络密码，也不更改 RustDesk 的登录或服务器设置。已安装的 RustDesk 优先。公共服务的可用性和使用条款以上游为准。
 
 此目录的 rustdesk-{TAG}-x86_64.exe 来自上游发布，保持原样。
 上游：https://github.com/rustdesk/rustdesk/releases/tag/{TAG}

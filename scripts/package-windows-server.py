@@ -24,7 +24,7 @@ def package(binary, output):
         'LICENSE': ROOT / 'LICENSE',
     }
     output.mkdir(parents=True, exist_ok=True)
-    destination = output / 'QingzhouRemote-Server-Windows.zip'
+    destination = output / 'ZMLRemote-Server-Windows.zip'
     with tempfile.TemporaryDirectory(dir=output) as temp:
         archive = Path(temp) / destination.name
         with ZipFile(archive, 'w', ZIP_DEFLATED) as bundle:

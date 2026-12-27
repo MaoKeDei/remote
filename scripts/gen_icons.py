@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成轻舟远程的应用图标（纯标准库 + zlib，不依赖 Pillow）。
+"""生成竹络远程的应用图标（纯标准库 + zlib，不依赖 Pillow）。
 
 图形逻辑与 client/ui/brand.css 里的 logo 一致：一条船体 + 一道波纹，
 反白描边画在品牌蓝的圆角方块上。

@@ -4,7 +4,7 @@ version = "1.0.0"
 edition = "2021"
 rust-version = "1.80"
 license = "AGPL-3.0-or-later"
-description = "轻舟远程 · Android 核心（协议 + 网络 + JNI）"
+description = "竹络远程 · Android 核心（协议 + 网络 + JNI）"
 
 [lib]
 name = "qz_android_core"

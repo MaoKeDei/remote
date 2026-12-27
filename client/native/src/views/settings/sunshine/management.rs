@@ -269,7 +269,7 @@ fn execute_with_timeout(
         let target = format!("{url}/pin");
         if let Action::Pair(device) | Action::AutoPair(device) = &action {
             let name = if matches!(action, Action::AutoPair(_)) {
-                "轻舟客户端"
+                "竹络客户端"
             } else {
                 &device.name
             };
@@ -609,7 +609,7 @@ pub(super) fn pairing_manager(
 ) -> Result<PairingManager, String> {
     let password = vault
         .load()?
-        .ok_or("本机自动配对需要轻舟创建的管理凭据。")?;
+        .ok_or("本机自动配对需要竹络创建的管理凭据。")?;
     Ok(PairingManager {
         cert,
         port,

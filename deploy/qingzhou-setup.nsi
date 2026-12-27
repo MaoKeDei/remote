@@ -5,16 +5,16 @@
 !endif
 !include "${PAYLOAD_DIR}\suite.nsh"
 
-!define APP_NAME "轻舟远程"
+!define APP_NAME "竹络远程"
 !define APP_VERSION "1.0.1-beta.31"
-!define APP_PUBLISHER "轻舟远程开源社区"
+!define APP_PUBLISHER "竹络远程开源社区"
 !define APP_EXE "qingzhou-native.exe"
 !define ICON_SOURCE "..\client\native\res\qz.ico"
-!define APP_ID "QingzhouRemote"
+!define APP_ID "ZMLRemote"
 
 Unicode true
 Name "${APP_NAME} ${APP_VERSION}"
-OutFile "output\轻舟远程-${APP_VERSION}-安装.exe"
+OutFile "output\竹络远程-${APP_VERSION}-安装.exe"
 InstallDir "$LOCALAPPDATA\${APP_NAME}"
 InstallDirRegKey HKCU "Software\${APP_ID}" "InstallDir"
 RequestExecutionLevel user    ; 免管理员权限
@@ -32,7 +32,7 @@ Var startMenuFolder
 !insertmacro MUI_PAGE_STARTMENU Application $startMenuFolder
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${APP_EXE}"
-!define MUI_FINISHPAGE_RUN_TEXT "运行轻舟远程"
+!define MUI_FINISHPAGE_RUN_TEXT "运行竹络远程"
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW ShowStartupChoice
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE SaveStartupChoice
 !insertmacro MUI_PAGE_FINISH
@@ -67,7 +67,7 @@ Function SaveStartupChoice
     DeleteRegValue HKCU "${RUN_KEY}" "${APP_ID}"
   ${EndIf}
   IfErrors 0 done
-  MessageBox MB_ICONEXCLAMATION|MB_OK "无法保存开机自启动设置，请稍后在轻舟远程设置中重试。"
+  MessageBox MB_ICONEXCLAMATION|MB_OK "无法保存开机自启动设置，请稍后在竹络远程设置中重试。"
   done:
   ClearErrors
 FunctionEnd
@@ -78,7 +78,7 @@ Function ${prefix}RequireClientClosed
     System::Call 'kernel32::OpenMutexW(i 0x100000, i 0, w "Local\qingzhou-remote-single-instance") p.r0'
     StrCmp $0 0 client_closed
     System::Call 'kernel32::CloseHandle(p r0)'
-    MessageBox MB_RETRYCANCEL|MB_ICONINFORMATION "轻舟远程仍在运行。请在任务栏托盘菜单中选择「退出」，再点「重试」继续。关闭窗口会让旧版继续在后台运行。" /SD IDCANCEL IDRETRY check_client
+    MessageBox MB_RETRYCANCEL|MB_ICONINFORMATION "竹络远程仍在运行。请在任务栏托盘菜单中选择「退出」，再点「重试」继续。关闭窗口会让旧版继续在后台运行。" /SD IDCANCEL IDRETRY check_client
     SetErrorLevel 2
     Abort
   client_closed:

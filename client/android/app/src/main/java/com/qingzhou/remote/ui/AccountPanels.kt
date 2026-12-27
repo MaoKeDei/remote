@@ -160,10 +160,10 @@ private fun ProviderCapabilities(directory: AccountDirectory) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "收起提供方说明" else "查看提供方能力") }
     if (!expanded) return
-    Text("轻舟自托管网关可列出账号设备，支持时也可同步节点配置和撤销账号会话。", style = MaterialTheme.typography.bodySmall)
-    Text("Osmium 设备在其网页账号内查看，轻舟使用所选节点和设备授权连接。", style = MaterialTheme.typography.bodySmall)
+    Text("竹络自托管网关可列出账号设备，支持时也可同步节点配置和撤销账号会话。", style = MaterialTheme.typography.bodySmall)
+    Text("Osmium 设备在其网页账号内查看，竹络使用所选节点和设备授权连接。", style = MaterialTheme.typography.bodySmall)
     Text("CrossDesk 通过所选节点和设备 ID、密码配对。该入口仅提供手动连接。", style = MaterialTheme.typography.bodySmall)
-    Text("Tailscale 的轻舟目录来自管理员配置，只读且受可见设备范围限制。连接私网地址需要本机能访问对应网络。", style = MaterialTheme.typography.bodySmall)
+    Text("Tailscale 的竹络目录来自管理员配置，只读且受可见设备范围限制。连接私网地址需要本机能访问对应网络。", style = MaterialTheme.typography.bodySmall)
     for ((name, url) in listOf("打开 Osmium 账号页" to "https://web.osmiumremote.org/", "打开 Tailscale 设备页" to "https://login.tailscale.com/admin/machines")) {
         TextButton(onClick = {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE)

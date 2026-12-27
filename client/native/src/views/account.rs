@@ -333,7 +333,7 @@ pub fn settings(ui: &mut egui::Ui, st: &mut State) {
     let pal = st.pal();
     let account = &mut st.account;
     account.poll(ui.ctx());
-    ui.label(egui::RichText::new("轻舟账号").strong().color(pal.text));
+    ui.label(egui::RichText::new("竹络账号").strong().color(pal.text));
     if account.signed_in {
         ui.label(account.status());
         account.official_switch_button(ui);
@@ -763,7 +763,7 @@ pub fn devices(ui: &mut egui::Ui, st: &mut State) {
     let mut target = None;
     card_ret(ui, &pal, egui::Margin::same(16), |ui| {
         ui.label(
-            egui::RichText::new("轻舟账号设备")
+            egui::RichText::new("竹络账号设备")
                 .size(17.0)
                 .strong()
                 .color(pal.text),
@@ -875,7 +875,7 @@ pub fn devices(ui: &mut egui::Ui, st: &mut State) {
         ui.strong("CrossDesk");
         ui.label("在设置的「服务器与第三方服务」打开 CrossDesk 节点，使用设备 ID 和密码配对。");
         ui.strong("Tailscale");
-        ui.label("管理员可将 tailnet 设备分配给你的轻舟账号，供只读查看。");
+        ui.label("管理员可将 tailnet 设备分配给你的竹络账号，供只读查看。");
         ui.hyperlink_to(
             "打开 Tailscale 设备页",
             "https://login.tailscale.com/admin/machines",

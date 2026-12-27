@@ -23,10 +23,10 @@ def request(port=1):
             "username": None,
             "password": None,
             "from": "login@example.test",
-            "from_name": "轻舟远程",
+            "from_name": "竹络远程",
         },
         "to": "verified@example.test",
-        "subject": "轻舟登录验证码",
+        "subject": "竹络登录验证码",
         "text": "验证码：123456\nBcc: still part of the body\n.\n",
     }
 
@@ -106,9 +106,9 @@ class SmtpHelperTest(unittest.TestCase):
             b"data\r\n",
         ])
         message = BytesParser(policy=policy.default).parsebytes(b"".join(received[4:-1]))
-        self.assertEqual(message["From"].addresses[0].display_name, "轻舟远程")
+        self.assertEqual(message["From"].addresses[0].display_name, "竹络远程")
         self.assertEqual(message["To"].addresses[0].addr_spec, "verified@example.test")
-        self.assertEqual(message["Subject"], "轻舟登录验证码")
+        self.assertEqual(message["Subject"], "竹络登录验证码")
         self.assertIsNone(message["Bcc"])
         self.assertIn("验证码：123456", message.get_content())
         self.assertIn("Bcc: still part of the body", message.get_content())

@@ -81,7 +81,7 @@ def main():
 
     # 侧边栏「设置」（主界面坐标 + 窗口偏移）
     # 窗口位置不固定，先把它挪到固定位置再按固定坐标点
-    wid = sh("xdotool", "search", "--name", "轻舟", env=envx()).stdout.strip().split("\n")[-1]
+    wid = sh("xdotool", "search", "--name", "竹络", env=envx()).stdout.strip().split("\n")[-1]
     if wid:
         sh("xdotool", "windowmove", wid, "50", "40", env=envx())
         time.sleep(0.5)

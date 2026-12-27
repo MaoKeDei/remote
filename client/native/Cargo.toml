@@ -6,7 +6,7 @@ rust-version = "1.80"
 # 把图标 + 版本信息嵌进 Windows exe（见 build.rs），否则资源管理器里是白纸图标
 build = "build.rs"
 license = "AGPL-3.0-or-later"
-description = "轻舟远程 · 原生客户端（egui 自绘，Windows 第三方控制页使用 WebView2）"
+description = "竹络远程 · 原生客户端（egui 自绘，Windows 第三方控制页使用 WebView2）"
 
 [dependencies]
 eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }

@@ -96,7 +96,7 @@ fn latency(rtt: Option<u32>) -> String {
 
 impl Traffic {
     pub(super) fn show(self, ui: &mut egui::Ui) {
-        ui.strong("实时统计 · 轻舟通道");
+        ui.strong("实时统计 · 竹络通道");
         let (tx, rx) = self.totals;
         let rate = |bytes: Option<f64>| {
             bytes

@@ -977,7 +977,7 @@ pub(crate) fn settings(
     ));
     if sunshine_route::locked(mode) {
         ui.label(
-            "强制指定中继时已禁用串流引擎：官方引擎可能重选已保存的主机地址。可使用轻舟会话。",
+            "强制指定中继时已禁用串流引擎：官方引擎可能重选已保存的主机地址。可使用竹络会话。",
         );
     }
     let direct_allowed = !sunshine_route::locked(mode) && state.job.is_none();
@@ -1065,7 +1065,7 @@ pub(crate) fn settings(
                         settings.host.clone()
                     } else {
                         sunshine_route::direct(&candidates, &mode, &settings.identity)
-                            .ok_or("请确认主机标识及候选地址；也可从已连接的轻舟会话使用专用通道")?
+                            .ok_or("请确认主机标识及候选地址；也可从已连接的竹络会话使用专用通道")?
                     };
                     Ok(Event::Ready(host, streaming.then_some(video)))
                 });

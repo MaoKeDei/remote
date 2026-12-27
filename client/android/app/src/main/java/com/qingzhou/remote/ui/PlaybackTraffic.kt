@@ -34,7 +34,7 @@ internal fun playbackTrafficLabel(): String? {
     val fields = NativeBridge.nativeStats(engine.handle())?.split(',') ?: return null
     if (fields.size != 6) return null
     return meter.sample(now, fields[4].toLongOrNull() ?: return null,
-        fields[5].toLongOrNull() ?: return null, fields[2].toIntOrNull(), "轻舟通道")
+        fields[5].toLongOrNull() ?: return null, fields[2].toIntOrNull(), "竹络通道")
 }
 
 internal class PlaybackMeter {

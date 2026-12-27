@@ -16,15 +16,15 @@ def build(site, version):
     folder = site / directory
     checksums = {}
     for line in (folder / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines():
-        match = re.fullmatch(r"([a-f0-9]{64})  (QingzhouRemote-[A-Za-z0-9._-]+)", line)
+        match = re.fullmatch(r"([a-f0-9]{64})  (ZMLRemote-[A-Za-z0-9._-]+)", line)
         if not match or match[2] in checksums:
             raise ValueError("Invalid or duplicate manifest entry")
         checksums[match[2]] = match[1]
     packages = {}
     for platform, name in {
-        "windows": f"QingzhouRemote-Setup-{version}.exe",
-        "portable": f"QingzhouRemote-StreamingSuite-{version}-Windows-x64.zip",
-        "android": f"QingzhouRemote-Android-{version}-debug.apk",
+        "windows": f"ZMLRemote-Setup-{version}.exe",
+        "portable": f"ZMLRemote-StreamingSuite-{version}-Windows-x64.zip",
+        "android": f"ZMLRemote-Android-{version}-debug.apk",
     }.items():
         file = folder / name
         size = file.stat().st_size

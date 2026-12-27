@@ -464,11 +464,11 @@ impl NetTask {
                 })
                 .map(|(conn, screen, codec, _)| (conn, screen, codec))
                 .map_err(|error| match error {
-                    DirectFailure::Unreachable => "无法连接地址，请确认对方已打开轻舟且地址、端口可达".into(),
+                    DirectFailure::Unreachable => "无法连接地址，请确认对方已打开竹络且地址、端口可达".into(),
                     DirectFailure::Authentication(reason) if reason == LAN_TEMPORARY_DISABLED => format!("{reason}。{}", qzoj_proto::lan_auth::ENABLE_HINT),
                     DirectFailure::Authentication(reason) if reason == "密码不正确" => "一次性密码或协助短码无效，请向对方确认当前有效码".into(),
                     DirectFailure::Authentication(reason) if reason.contains("Sunshine") => reason,
-                    DirectFailure::Authentication(_) => "地址可达，但对方未完成认证，请确认是否为轻舟并稍后重试".into(),
+                    DirectFailure::Authentication(_) => "地址可达，但对方未完成认证，请确认是否为竹络并稍后重试".into(),
                 });
                 let _ = tx.send(r);
             })

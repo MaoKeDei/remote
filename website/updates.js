@@ -22,7 +22,7 @@ async function showRelease() {
     const prefix = 'releases/v' + release.version + '/';
     const packages = links.map(link => {
       const entry = release.packages[link.dataset.package];
-      if (!entry || !entry.url.startsWith(prefix) || !/^QingzhouRemote-[A-Za-z0-9.-]+$/.test(entry.url.slice(prefix.length)) ||
+      if (!entry || !entry.url.startsWith(prefix) || !/^ZMLRemote-[A-Za-z0-9.-]+$/.test(entry.url.slice(prefix.length)) ||
           !/^[a-f0-9]{64}$/.test(entry.sha256) || !Number.isSafeInteger(entry.size) || entry.size <= 0) {
         throw new Error('Invalid package entry');
       }
@@ -38,7 +38,7 @@ async function showRelease() {
       row.append(links[index].download + ' · ' + (entry.size / 1048576).toFixed(1) + ' MiB ', hash);
       hashes.append(row);
     });
-    document.getElementById('upstream-release').href = 'https://github.com/sqdcz/qingzhou-remote/releases/tag/v' + release.version;
+    document.getElementById('upstream-release').href = 'https://github.com/MaoKeDei/remote/releases/tag/v' + release.version;
     status.textContent = versionStatus(new URLSearchParams(location.search).get('installed'), release.version);
   } catch {
     status.textContent = '未能读取服务器版本，可使用下方 GitHub 下载入口。';

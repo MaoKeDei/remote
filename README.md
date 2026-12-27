@@ -1,6 +1,8 @@
-# 轻舟远程
+# 竹络远程（ZML）
 
-[官方网站](https://xn--eprp19h.xn--0iv.gay/) · [软件更新与下载](https://xn--eprp19h.xn--0iv.gay/#updates)
+> 本仓库是自用分支：品牌与图标已替换为「竹络远程」，默认信令地址指向 `127.0.0.1:21116`。首次使用请在「设置 → 节点」填写你自己部署的服务端地址。
+>
+> 上游：基于 [sqdcz/qingzhou-remote](https://github.com/sqdcz/qingzhou-remote)（AGPL-3.0）二次开发，上游著作权归其作者所有；本项目继续以 AGPL-3.0 发布，二次分发须同样开源。
 
 轻量、简洁、开源可自托管的远程桌面工具。目标是覆盖 Windows / macOS / Linux / Android / iOS / Web，
 默认 P2P 直连，直连不通时走中继，界面保持简洁，安装包与内存占用尽量小。
@@ -15,12 +17,12 @@
 
 - [x] **服务端**：信令 + 中继 + 管理后台，x86_64 / ARM64 两种架构，systemd 一键部署
 - [x] **服务端运营**：详细日志分级（运行时切换）、设备详情与会话用量统计
-- [x] **桌面客户端**：Rust + egui 原生主界面与轻舟会话。使用 Osmium 或 CrossDesk 时，Windows 按需打开应用内 WebView2 控制窗口
+- [x] **桌面客户端**：Rust + egui 原生主界面与竹络会话。使用 Osmium 或 CrossDesk 时，Windows 按需打开应用内 WebView2 控制窗口
 - [x] **安卓客户端**：Kotlin + Compose 界面，协议与网络复用 Rust 核心（JNI），三 ABI
-- [x] **串流连接**：Windows 两个安装形式均含 Sunshine 和 Moonlight。通过设备 ID 连接需要双方使用 beta.25 及以上兼容版。轻舟负责选路和审批，Moonlight 独立完成配对和串流。
+- [x] **串流连接**：Windows 两个安装形式均含 Sunshine 和 Moonlight。通过设备 ID 连接需要双方使用 beta.25 及以上兼容版。竹络负责选路和审批，Moonlight 独立完成配对和串流。
 - [x] **被控端接入状态**：对方接受后到真正连上之间，首页显示「谁在接入 / 走到哪步 / 等多久」，失败明确报错，不再干转圈
-- [x] **Android 主控**：轻舟建立获批的通道，beta.26 起由内置 Moonlight 播放器负责显示和触控，首次使用需与被控机配对。
-- [x] **辅助功能**：Windows 可在对端明确授权后通过轻舟通道发送文件。
+- [x] **Android 主控**：竹络建立获批的通道，beta.26 起由内置 Moonlight 播放器负责显示和触控，首次使用需与被控机配对。
+- [x] **辅助功能**：Windows 可在对端明确授权后通过竹络通道发送文件。
 - [x] **系统托盘**：自有 Win32 消息窗口，菜单同步返回，退出必摘图标，点击必亮窗口
 - [x] **客户端锁定**：与 UU 远程对齐的「总开关 + 子项」结构，无密码先引导设密码
 - [x] **开机自启**：Windows 注册表 Run 键 / Linux XDG Autostart / Android BOOT_COMPLETED，静默进托盘
@@ -38,16 +40,16 @@
 
 | Release 附件 | 平台 | 说明 |
 |---|---|---|
-| `QingzhouRemote-Setup-1.0.0.exe` | Windows | 安装向导，带图标，免管理员 |
-| `QingzhouRemote-Portable-1.0.0.exe` | Windows | 免安装单文件 |
-| `QingzhouRemote-Android-1.0.0.apk` | Android 8.0+ | 手机/平板主控端 |
-| `QingzhouRemote-Server-Linux-x64.zip` | Linux x86_64 | 含一键部署脚本 |
-| `QingzhouRemote-Server-Linux-arm64.zip` | Linux ARM64 | 树莓派/鲲鹏/倚天 |
-| `QingzhouRemote-Server-Windows.zip` | Windows | 服务端 + PowerShell 脚本 |
+| `ZMLRemote-Setup-1.0.0.exe` | Windows | 安装向导，带图标，免管理员 |
+| `ZMLRemote-Portable-1.0.0.exe` | Windows | 免安装单文件 |
+| `ZMLRemote-Android-1.0.0.apk` | Android 8.0+ | 手机/平板主控端 |
+| `ZMLRemote-Server-Linux-x64.zip` | Linux x86_64 | 含一键部署脚本 |
+| `ZMLRemote-Server-Linux-arm64.zip` | Linux ARM64 | 树莓派/鲲鹏/倚天 |
+| `ZMLRemote-Server-Windows.zip` | Windows | 服务端 + PowerShell 脚本 |
 
-下载：[beta.31 客户端预览版](https://github.com/sqdcz/qingzhou-remote/releases/tag/v1.0.1-beta.31) · [稳定版](https://github.com/sqdcz/qingzhou-remote/releases/latest)。
+下载：[beta.31 客户端预览版](https://github.com/MaoKeDei/remote/releases/tag/v1.0.1-beta.31) · [稳定版](https://github.com/MaoKeDei/remote/releases/latest)。
 
-正式版和预览版也可从[官网更新中心](https://xn--eprp19h.xn--0iv.gay/#updates)下载。新客户端首次启动默认使用官方信令 `xn--eprp19h.xn--0iv.gay:21116`，已有显式配置继续保留。节点设置可恢复官方服务器，局域网可直接使用已发现设备或手工地址。管理员发布新版本或升级 Linux 服务端见[软件更新](docs/软件更新.md)。
+正式版和预览版也可从[官网更新中心](http://127.0.0.1:21116/#updates)下载。新客户端首次启动默认使用官方信令 `127.0.0.1:21116:21116`，已有显式配置继续保留。节点设置可恢复官方服务器，局域网可直接使用已发现设备或手工地址。管理员发布新版本或升级 Linux 服务端见[软件更新](docs/软件更新.md)。
 附件名用英文是因为 GitHub 会把中文转义成 `-`，看不出是什么；仓库内文档与界面仍是中文。
 
 上手看这三份：
@@ -67,9 +69,9 @@
 
 ## 客户端节点
 
-Windows 和 Android 可在节点设置中恢复官方信令，或保存自托管轻舟地址。RustDesk 使用独立协议。已安装官方 RustDesk 的设备可在轻舟设置中填写对方的 RustDesk 数字 ID，由系统启动 RustDesk 进行认证和连接。留空则只打开 RustDesk。Windows 双引擎便携包可并排放置官方 RustDesk 1.5.3，只有用户主动选择 RustDesk 时才调用，便携引擎按上游 SHA-256 核对。轻舟不会传递自己的临时密码。网页主控提供 RustDesk 官方网页客户端入口。目标设备需要运行相应协议的客户端。 [RustDesk 客户端与自托管配置](https://rustdesk.com/docs/en/self-host/client-configuration/)
+Windows 和 Android 可在节点设置中恢复官方信令，或保存自托管竹络地址。RustDesk 使用独立协议。已安装官方 RustDesk 的设备可在竹络设置中填写对方的 RustDesk 数字 ID，由系统启动 RustDesk 进行认证和连接。留空则只打开 RustDesk。Windows 双引擎便携包可并排放置官方 RustDesk 1.5.3，只有用户主动选择 RustDesk 时才调用，便携引擎按上游 SHA-256 核对。竹络不会传递自己的临时密码。网页主控提供 RustDesk 官方网页客户端入口。目标设备需要运行相应协议的客户端。 [RustDesk 客户端与自托管配置](https://rustdesk.com/docs/en/self-host/client-configuration/)
 
-升级 Windows 客户端时，先从托盘选择「退出」。旧进程仍在运行时，重复双击可能只唤醒旧进程。Android 预览包在桌面显示为「轻舟远程预览版」。两端均可在设置的关于页核对版本。
+升级 Windows 客户端时，先从托盘选择「退出」。旧进程仍在运行时，重复双击可能只唤醒旧进程。Android 预览包在桌面显示为「竹络远程预览版」。两端均可在设置的关于页核对版本。
 
 ### 历史验收记录（beta.5）
 
@@ -140,7 +142,7 @@ Windows / macOS 出安装包见 [docs/原生客户端.md](docs/原生客户端.m
 ```
 client/native/ 原生客户端（Rust + egui，自绘界面）
 docs/design-ref/ui/  早期 HTML 设计稿（仅视觉参照）
-server/qzoj/  轻舟服务端（信令、中继和管理后台）
+server/qzoj/  竹络服务端（信令、中继和管理后台）
 relay-meter/  早期中继计量原型
 deploy/       部署配置（systemd / docker）
 docs/         设计与验证文档
@@ -155,7 +157,7 @@ scripts/      构建与验证脚本
 
 ## 自愿捐赠与中继用量
 
-如愿支持轻舟的开发与维护，可在官网或客户端的“自愿捐赠”入口使用微信扫码。捐赠不绑定账号或解锁权益。自托管管理员可以在管理后台查看内置中继的传输用量和会话历史。独立社区中继的容量由各自的运维方设置。[服务端部署](docs/服务端部署.md)
+如愿支持竹络的开发与维护，可在官网或客户端的“自愿捐赠”入口使用微信扫码。捐赠不绑定账号或解锁权益。自托管管理员可以在管理后台查看内置中继的传输用量和会话历史。独立社区中继的容量由各自的运维方设置。[服务端部署](docs/服务端部署.md)
 
 ## 构建服务端
 

@@ -27,7 +27,7 @@ import java.util.Locale;
 public class UiHelper {
     // Keep vendor translations while using the host app name in the embedded player.
     public static String playerText(CharSequence text) {
-        return text.toString().replace("Moonlight", "轻舟").replace("Sunshine", "串流主机");
+        return text.toString().replace("Moonlight", "竹络").replace("Sunshine", "串流主机");
     }
 
 

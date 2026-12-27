@@ -6,7 +6,7 @@ import java.net.URI
 import java.security.MessageDigest
 
 internal object UpdatePolicy {
-    const val MANIFEST = "https://xn--eprp19h.xn--0iv.gay/client-update.json"
+    const val MANIFEST = "http://127.0.0.1:21116/client-update.json"
     private val manifest = URI(MANIFEST)
     private const val NUMBER = "(0|[1-9][0-9]{0,8})"
     private val versionPattern = Regex("$NUMBER[.]$NUMBER[.]$NUMBER(?:-beta[.]$NUMBER)?")

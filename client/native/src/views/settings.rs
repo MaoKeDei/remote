@@ -10,9 +10,9 @@ use crate::theme::{self, Palette, Theme};
 use crate::views::page_head;
 use crate::widgets::{self, button, card_ret, segmented, slider, switch, text, BtnKind};
 
-const WEBSITE: &str = "https://xn--eprp19h.xn--0iv.gay/";
+const WEBSITE: &str = "http://127.0.0.1:21116/";
 pub(crate) const UPDATES_URL: &str = concat!(
-    "https://xn--eprp19h.xn--0iv.gay/?installed=",
+    "http://127.0.0.1:21116/?installed=",
     env!("CARGO_PKG_VERSION"),
     "#updates"
 );
@@ -62,7 +62,7 @@ pub fn show(ui: &mut Ui, st: &mut State) {
     }
     ui.horizontal_wrapped(|ui| {
         ui.heading("设置");
-        if button(ui, &pal, "关于轻舟远程", BtnKind::Ghost, vec2(124.0, 32.0)).clicked() {
+        if button(ui, &pal, "关于竹络远程", BtnKind::Ghost, vec2(124.0, 32.0)).clicked() {
             ui.data_mut(|data| data.insert_temp(about_id, true));
             ui.ctx().request_repaint();
         }
@@ -164,7 +164,7 @@ fn streaming(ui: &mut Ui, st: &mut State) {
 fn about(ui: &mut Ui, pal: &Palette) -> bool {
     let back = button(ui, pal, "返回设置", BtnKind::Ghost, vec2(92.0, 32.0)).clicked();
     ui.add_space(8.0);
-    page_head(ui, pal, "关于轻舟远程", &format!("当前版本 {}", env!("CARGO_PKG_VERSION")));
+    page_head(ui, pal, "关于竹络远程", &format!("当前版本 {}", env!("CARGO_PKG_VERSION")));
     ui.small("串流组件：Sunshine 与 Moonlight。许可与源码说明随安装包提供。");
     card_ret(ui, pal, Margin::same(16), |ui| {
         ui.horizontal_wrapped(|ui| {
@@ -178,7 +178,7 @@ fn about(ui: &mut Ui, pal: &Palette) -> bool {
         });
         ui.add_space(6.0);
         ui.horizontal_wrapped(|ui| {
-            link_button(ui, pal, "GitHub 仓库", "https://github.com/sqdcz/qingzhou-remote", BtnKind::Ghost, 108.0);
+            link_button(ui, pal, "GitHub 仓库", "https://github.com/MaoKeDei/remote", BtnKind::Ghost, 108.0);
             link_button(ui, pal, "哔哩哔哩", "https://space.bilibili.com/1219488529", BtnKind::Ghost, 90.0);
         });
     });
@@ -955,7 +955,7 @@ mod layout_tests {
 
         let (root, _) = click(egui::pos2(0.0, 0.0));
         assert!(find(&root, "检查软件更新").is_none());
-        let (_, mut about) = click(find(&root, "关于轻舟远程").unwrap());
+        let (_, mut about) = click(find(&root, "关于竹络远程").unwrap());
         assert!(find(&about, "GitHub 仓库").is_some());
         assert!(find(&about, &format!("当前版本 {}", env!("CARGO_PKG_VERSION"))).is_some());
         assert_eq!(UPDATES_URL, format!("{WEBSITE}?installed={}#updates", env!("CARGO_PKG_VERSION")));

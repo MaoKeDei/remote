@@ -93,7 +93,7 @@ class Prefs(ctx: Context, private val videoPeer: String = "") {
         set(v) = sp.edit().putString("device_id", v).apply()
 
     companion object {
-        const val OFFICIAL_SERVER = "xn--eprp19h.xn--0iv.gay:21116"
+        const val OFFICIAL_SERVER = "127.0.0.1:21116:21116"
         fun officialPlan() = NodePlan(listOf(ServerNode(OFFICIAL_SERVER, true)), true, "官方服务器")
     }
 

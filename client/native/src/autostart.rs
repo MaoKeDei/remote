@@ -122,7 +122,7 @@ mod win {
     }
 
     const KEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-    const NAME: &str = "QingzhouRemote";
+    const NAME: &str = "ZMLRemote";
 
     fn wide(s: &str) -> Vec<u16> {
         s.encode_utf16().chain(std::iter::once(0)).collect()
@@ -214,7 +214,7 @@ mod linux {
         let body = format!(
             "[Desktop Entry]\n\
              Type=Application\n\
-             Name=轻舟远程\n\
+             Name=竹络远程\n\
              Comment=远程桌面客户端（开机静默启动到托盘）\n\
              Exec={exec}\n\
              Terminal=false\n\

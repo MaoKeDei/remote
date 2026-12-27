@@ -1,6 +1,6 @@
-//! 轻舟远程 · 原生客户端
+//! 竹络远程 · 原生客户端
 //!
-//! 轻舟主界面使用 Rust + egui 自绘。Windows 的第三方控制页使用隔离的 WebView2 窗口。
+//! 竹络主界面使用 Rust + egui 自绘。Windows 的第三方控制页使用隔离的 WebView2 窗口。
 
 // Windows 双击运行时不弹黑色命令行窗口
 #![cfg_attr(windows, windows_subsystem = "windows")]
@@ -44,7 +44,7 @@ fn show_error_box(msg: &str) {
         fn MessageBoxW(h: *mut std::ffi::c_void, text: *const u16, cap: *const u16, ty: u32) -> i32;
     }
     let text: Vec<u16> = format!("{msg}\0").encode_utf16().collect();
-    let cap: Vec<u16> = "轻舟远程 · 启动失败\0".encode_utf16().collect();
+    let cap: Vec<u16> = "竹络远程 · 启动失败\0".encode_utf16().collect();
     unsafe { MessageBoxW(std::ptr::null_mut(), text.as_ptr(), cap.as_ptr(), 0x10) };
 }
 
@@ -55,7 +55,7 @@ fn show_info_box(msg: &str) {
         fn MessageBoxW(h: *mut std::ffi::c_void, text: *const u16, cap: *const u16, ty: u32) -> i32;
     }
     let text: Vec<u16> = format!("{msg}\0").encode_utf16().collect();
-    let cap: Vec<u16> = "轻舟远程\0".encode_utf16().collect();
+    let cap: Vec<u16> = "竹络远程\0".encode_utf16().collect();
     unsafe { MessageBoxW(std::ptr::null_mut(), text.as_ptr(), cap.as_ptr(), 0x40) };
 }
 
@@ -189,7 +189,7 @@ fn main() -> eframe::Result<()> {
         crate::app::log_line_raw(&msg);
         #[cfg(target_os = "windows")]
         show_error_box(&format!(
-            "{msg}\n\n详细日志：%LOCALAPPDATA%\\轻舟远程\\启动日志.txt"
+            "{msg}\n\n详细日志：%LOCALAPPDATA%\\竹络远程\\启动日志.txt"
         ));
     }));
     crate::app::log_line("=== 程序启动 ===");
@@ -207,7 +207,7 @@ fn main() -> eframe::Result<()> {
                 if wake_existing_instance() {
                     crate::app::log_line("已向运行中的实例发出显示请求");
                 } else {
-                    show_info_box("轻舟远程已经在运行。\n\n如果看不到界面，请在右下角托盘图标上右键 →「显示主界面」。");
+                    show_info_box("竹络远程已经在运行。\n\n如果看不到界面，请在右下角托盘图标上右键 →「显示主界面」。");
                 }
             }
             return Ok(());
@@ -227,7 +227,7 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1000.0, 660.0])
             .with_min_inner_size([520.0, 400.0])
-            .with_title("轻舟远程")
+            .with_title("竹络远程")
             // 自绘标题栏：去掉系统装饰，靠 StartDrag 拖动
             .with_decorations(false)
             .with_transparent(false),
@@ -236,7 +236,7 @@ fn main() -> eframe::Result<()> {
     };
 
     let result = eframe::run_native(
-        "轻舟远程",
+        "竹络远程",
         opts,
         Box::new(move |cc| {
             #[cfg(windows)]
@@ -251,7 +251,7 @@ fn main() -> eframe::Result<()> {
         show_error_box(&format!(
             "界面初始化失败，通常是显卡驱动或 OpenGL 不可用。\n\n{e}\n\n\
              请在本机桌面重试；如日志显示 Microsoft GDI Generic / OpenGL 1.1，请安装电脑或显卡厂商提供的对应驱动。\n\
-             详细日志：%LOCALAPPDATA%\\轻舟远程\\启动日志.txt"
+             详细日志：%LOCALAPPDATA%\\竹络远程\\启动日志.txt"
         ));
     }
     result

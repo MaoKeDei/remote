@@ -197,7 +197,7 @@ fn start_from(
     let already_starting = unsafe { GetLastError() } == ERROR_ALREADY_EXISTS;
     let _startup_guard = unsafe { OwnedHandle::from_raw_handle(raw) };
     if already_starting {
-        return Err("另一个轻舟进程正在启动共享服务".into());
+        return Err("另一个竹络进程正在启动共享服务".into());
     }
     let system_root = std::env::var_os("SystemRoot").ok_or("无法确定 Windows 系统目录")?;
     let listing = checked_output(

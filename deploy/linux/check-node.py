@@ -63,7 +63,7 @@ def viewer(host, number):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('host', type=hostname)
-    parser.add_argument('--name', default='自托管轻舟')
+    parser.add_argument('--name', default='自托管竹络')
     parser.add_argument('--signal-port', type=port, default=21116)
     parser.add_argument('--relay-port', type=port, default=21117)
     parser.add_argument('--https-port', type=port, default=443)

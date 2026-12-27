@@ -87,7 +87,7 @@ def main():
     shot("1-home-online")
 
     # 侧边栏 → 设置（窗口由 openbox 放在固定位置，坐标取自实测）
-    wid = sh("xdotool", "search", "--name", "轻舟", env=envx()).stdout.strip().split("\n")[-1]
+    wid = sh("xdotool", "search", "--name", "竹络", env=envx()).stdout.strip().split("\n")[-1]
     if wid:
         sh("xdotool", "windowmove", wid, "40", "30", env=envx())
         time.sleep(0.6)

@@ -12,7 +12,7 @@ class UpdatePolicyTest {
             check(!newer("1.0.1-beta.24", "1.0.2-beta.1"))
             check(runCatching { newer("1.0.1-beta.024", "1.0.1") }.isFailure)
             check(officialUrl("previews/v1/app.apk").toString() == MANIFEST.substringBeforeLast("/") + "/previews/v1/app.apk")
-            for (url in listOf("http://xn--eprp19h.xn--0iv.gay/x", "//evil.example/a", "https://xn--eprp19h.xn--0iv.gay:8080/x", "https://xn--eprp19h.xn--0iv.gay@evil.example/a", "file:///a")) {
+            for (url in listOf("http://127.0.0.1:21116/x", "//evil.example/a", "http://127.0.0.1:21116:8080/x", "http://127.0.0.1:21116@evil.example/a", "file:///a")) {
                 check(runCatching { officialUrl(url) }.isFailure)
             }
             val hash = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"

@@ -14,16 +14,16 @@ import shutil
 import tempfile
 import urllib.request
 
-REPO = 'sqdcz/qingzhou-remote'
+REPO = 'MaoKeDei/remote'
 
 
 def expected_files(version):
     return {
-        'windows': f'QingzhouRemote-Setup-{version}.exe',
-        'portable': f'QingzhouRemote-Portable-{version}.exe',
-        'android': f'QingzhouRemote-Android-{version}.apk',
-        'linux64': 'QingzhouRemote-Server-Linux-x64.zip',
-        'linuxarm': 'QingzhouRemote-Server-Linux-arm64.zip',
+        'windows': f'ZMLRemote-Setup-{version}.exe',
+        'portable': f'ZMLRemote-Portable-{version}.exe',
+        'android': f'ZMLRemote-Android-{version}.apk',
+        'linux64': 'ZMLRemote-Server-Linux-x64.zip',
+        'linuxarm': 'ZMLRemote-Server-Linux-arm64.zip',
     }
 
 

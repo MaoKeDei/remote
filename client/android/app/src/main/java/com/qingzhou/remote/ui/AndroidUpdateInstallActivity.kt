@@ -57,7 +57,7 @@ internal class AndroidUpdateInstallActivity : ComponentActivity() {
             } catch (e: Exception) {
                 Log.w(TAG, "Unable to validate cached app update", e)
                 AndroidUpdateService.invalidate(update)
-                fail("更新安装包不可用，请返回轻舟重新下载。")
+                fail("更新安装包不可用，请返回竹络重新下载。")
                 return@launch
             }
             try {

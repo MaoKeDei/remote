@@ -55,7 +55,7 @@ pub(crate) fn asset(
             if registration {
                 html = html.replace(
                     "<!-- registration -->",
-                    r#"<p><a href="/account/register">注册轻舟账号</a></p>"#,
+                    r#"<p><a href="/account/register">注册竹络账号</a></p>"#,
                 );
             }
             if email_login {

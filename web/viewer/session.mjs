@@ -2,7 +2,7 @@ import {
   FrameStream, JPEG, Kind, Reader, WEB, Writer, frame, sessionSecrets, trimPassword,
 } from './protocol.mjs';
 
-const VIEWER_NAME = '轻舟网页主控';
+const VIEWER_NAME = '竹络网页主控';
 const DESKTOPS = new Set([0, 2]);
 const MAX_SEND_BUFFER = 64 * 1024;
 const STATES = {
@@ -39,7 +39,7 @@ function readCursor(reader) {
 export function endpoints(location) {
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   if (location.protocol !== 'https:' && !(location.protocol === 'http:' && local)) {
-    throw new Error('请通过 HTTPS 打开轻舟网页主控。');
+    throw new Error('请通过 HTTPS 打开竹络网页主控。');
   }
   const scheme = location.protocol === 'https:' ? 'wss:' : 'ws:';
   return { signal: scheme + '//' + location.host + '/ws', relay: scheme + '//' + location.host + '/relay-ws' };

@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-internal const val OFFICIAL_ACCOUNT_URL = "https://xn--eprp19h.xn--0iv.gay"
+internal const val OFFICIAL_ACCOUNT_URL = "http://127.0.0.1:21116"
 
 internal fun hasEmailLoginScope(scope: String): Boolean = DIRECTORY_SCOPE in scope.split(' ') && hasSyncScope(scope)
 

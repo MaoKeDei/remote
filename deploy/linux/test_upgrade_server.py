@@ -23,7 +23,7 @@ class UpgradeTests(unittest.TestCase):
 
     def prepare(self, host='x86_64', machine=62, digest=None, offline=False, **fields):
         arch = 'arm64' if host == 'aarch64' else 'x64'
-        name = f'QingzhouRemote-Server-Linux-{arch}.zip'
+        name = f'ZMLRemote-Server-Linux-{arch}.zip'
         binary = bytearray(64)
         binary[:7] = b'\x7fELF\x02\x01\x01'
         binary[16:20] = bytes((3, 0, machine, 0))
@@ -32,12 +32,12 @@ class UpgradeTests(unittest.TestCase):
             package.writestr('server/qzoj-server', binary)
             package.writestr('../untrusted', 'ignored')
         data = archive.getvalue()
-        url = f'https://github.com/sqdcz/qingzhou-remote/releases/download/v2/{name}'
+        url = f'https://github.com/MaoKeDei/remote/releases/download/v2/{name}'
         asset = dict(name=name, size=len(data), browser_download_url=url,
                      digest='sha256:' + hashlib.sha256(data).hexdigest() if digest is None else digest)
         release = dict(tag_name='v2', draft=False, prerelease=False, assets=[asset])
         release.update(fields)
-        responses = {'https://api.github.com/repos/sqdcz/qingzhou-remote/releases/tags/v2':
+        responses = {'https://api.github.com/repos/MaoKeDei/remote/releases/tags/v2':
                      json.dumps(release).encode(), url: data}
         opener = Mock()
         opener.open.side_effect = lambda url, timeout: io.BytesIO(responses[url])

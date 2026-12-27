@@ -4,7 +4,7 @@ version = "1.0.0"
 edition = "2021"
 rust-version = "1.80"
 license = "AGPL-3.0-or-later"
-description = "轻舟远程 · 线上协议（帧格式 + 消息结构）"
+description = "竹络远程 · 线上协议（帧格式 + 消息结构）"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

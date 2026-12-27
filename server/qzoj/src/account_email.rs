@@ -15,7 +15,7 @@ const LOGIN_VERIFY_PATH: &str = "/account/login/email/verify";
 const CODE_LIFETIME: i64 = 300;
 const CODE_ATTEMPTS: i64 = 5;
 const CODE_SPACE: u32 = 1_000_000;
-const SUBJECT: &str = "轻舟登录验证码";
+const SUBJECT: &str = "竹络登录验证码";
 
 pub(super) fn migrate(conn: &Connection) -> rusqlite::Result<()> {
     conn.execute_batch(
@@ -229,7 +229,7 @@ fn verify_code(db: &Db, data: &Value) -> Result<Reply, Reply> {
 
 fn message(code: &str) -> String {
     format!(
-        "轻舟登录验证码：{code}
+        "竹络登录验证码：{code}
 
 验证码最多 5 分钟有效，只能用于本次客户端登录授权。请勿向他人透露验证码。"
     )

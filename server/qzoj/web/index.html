@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>轻舟远程 · 控制台</title>
+<title>竹络远程 · 控制台</title>
 <style>
 :root {
   color-scheme: light;
@@ -326,7 +326,7 @@ input, textarea, select { padding: 9px 11px; border: 1px solid var(--border-stro
       <path d="M3.5 11.6 20 8.2c-.6 4.6-4.5 7.4-9.4 7.4-3.6 0-6.4-1.4-7.1-4Z" fill="#dceeff" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       <path d="M2.5 19.6c3.4 0 3.4-1.7 6.8-1.7s3.4 1.7 6.8 1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
     </svg></span>
-      <span><strong class="brand-name">轻舟远程</strong><span class="brand-tag">管理控制台</span></span>
+      <span><strong class="brand-name">竹络远程</strong><span class="brand-tag">管理控制台</span></span>
     </div>
     <nav class="nav" aria-label="管理导航">
       <p class="nav-group">运行监控</p>
@@ -360,7 +360,7 @@ input, textarea, select { padding: 9px 11px; border: 1px solid var(--border-stro
       <button class="nav-item" type="button" data-view="donation">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 8.8c0 4.1-8.6 9.3-8.6 9.3S3.4 12.9 3.4 8.8A4.3 4.3 0 0 1 12 7.9a4.3 4.3 0 0 1 8.6.9Z"/></svg><span>自愿捐赠</span>
       </button>
-      <a class="side-link" href="https://xn--eprp19h.xn--0iv.gay/#updates" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6m0-6-8 8m7 0v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>客户端与服务器更新</a>
+      <a class="side-link" href="http://127.0.0.1:21116/#updates" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6m0-6-8 8m7 0v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>客户端与服务器更新</a>
     </div>
   </aside>
   <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
@@ -591,7 +591,7 @@ function overviewFrame() {
           </div>
           <div class="connectivity-qr" id="connectivityQr" hidden>
             <img id="connectivityQrImage" width="190" height="190" alt="服务器连接邀请二维码" />
-            <p>使用 Android 轻舟客户端扫描二维码导入服务器地址。</p>
+            <p>使用 Android 竹络客户端扫描二维码导入服务器地址。</p>
           </div>
         </div>
         <p class="connectivity-notice" id="connectivityConfig" hidden>尚无有效的地址配置，请检查服务端环境变量 <code>QZOJ_PUBLIC</code>。</p>
@@ -1046,8 +1046,8 @@ async function updateWebTrafficBlock(button) {
 
 function donationFrame() {
   return `<div class="inner">
-    ${viewHead("自愿捐赠", "如愿支持轻舟远程的开发与维护，可使用微信扫码。")}
-    <div class="card card-body donation-card"><img src="/donation.png" width="240" height="240" alt="轻舟远程微信捐赠收款码" /></div>
+    ${viewHead("自愿捐赠", "如愿支持竹络远程的开发与维护，可使用微信扫码。")}
+    <div class="card card-body donation-card"><img src="/donation.png" width="240" height="240" alt="竹络远程微信捐赠收款码" /></div>
   </div>`;
 }
 
@@ -1182,7 +1182,7 @@ async function accountsFrame() {
     const action = row.email ? `<button type="button" class="btn sm" data-mail-account="${esc(row.account)}" data-mail-address="${esc(row.email)}">${selectingRecipient ? '选作收件人' : '发邮件'}</button>` : '—';
     return `<tr><td><strong>${esc(name)}</strong>${row.display_name ? `<br><small>${esc(row.account)}</small>` : ''}</td><td>${mail}</td><td>${esc(row.devices)}</td><td>${action}</td></tr>`;
   }).join('');
-  return `<div class="inner">${viewHead(selectingRecipient ? '选择收件人' : '账号管理', '查看轻舟账号、已验证邮箱和绑定设备数量。')}
+  return `<div class="inner">${viewHead(selectingRecipient ? '选择收件人' : '账号管理', '查看竹络账号、已验证邮箱和绑定设备数量。')}
     <div class="card card-body">
       <form id="accountSearch" class="form-card">
         <label class="form-field" for="accountKeyword">搜索账号、昵称或邮箱</label>
